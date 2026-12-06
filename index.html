@@ -1,0 +1,3571 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>1000+ DSA Problem Solver</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2300e0b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090b14'/%3E%3Cpath d='M22 20L10 32l12 12M42 20l12 12-12 12M36 16l-8 32' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #080a14;
+        --bg2: #0f1324;
+        --c: #141930;
+        --c2: #1a213d;
+        --row-alt: #171d36;
+        --t: #eef2ff;
+        --m: #94a0c7;
+        --a: #7c5cff;
+        --b: #00e0b0;
+        --on-a: #ffffff;
+        --border: rgba(148, 160, 199, 0.16);
+        --glass: rgba(12, 16, 32, 0.82);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+        --easy: #22c55e;
+        --med: #f59e0b;
+        --hard: #ef4444;
+        --done-bg: rgba(34, 197, 94, 0.14);
+        --done-border: rgba(34, 197, 94, 0.48);
+        --done-text: #86efac;
+        --later-bg: rgba(245, 158, 11, 0.12);
+        --later-border: rgba(245, 158, 11, 0.45);
+        --stuck-bg: rgba(239, 68, 68, 0.12);
+        --stuck-border: rgba(239, 68, 68, 0.48);
+        --variant-bg: rgba(7, 10, 22, 0.55);
+        --sym-opacity: 0.14;
+      }
+
+      [data-theme="light"] {
+        --bg: #f4f6fb;
+        --bg2: #e7ecf7;
+        --c: #ffffff;
+        --c2: #f9fbff;
+        --row-alt: #f3f6fc;
+        --t: #111827;
+        --m: #4b5563;
+        --a: #4f46e5;
+        --b: #059669;
+        --on-a: #ffffff;
+        --border: rgba(17, 24, 39, 0.12);
+        --glass: rgba(255, 255, 255, 0.88);
+        --shadow: 0 12px 28px rgba(30, 41, 59, 0.09);
+        --easy: #16a34a;
+        --med: #d97706;
+        --hard: #dc2626;
+        --done-bg: rgba(22, 163, 74, 0.13);
+        --done-border: rgba(22, 163, 74, 0.48);
+        --done-text: #15803d;
+        --later-bg: rgba(217, 119, 6, 0.12);
+        --later-border: rgba(217, 119, 6, 0.44);
+        --stuck-bg: rgba(220, 38, 38, 0.11);
+        --stuck-border: rgba(220, 38, 38, 0.44);
+        --variant-bg: #eef2fb;
+        --sym-opacity: 0.14;
+      }
+
+      [data-theme="neon"] {
+        --bg: #04010c;
+        --bg2: #110426;
+        --c: #14052c;
+        --c2: #1d093d;
+        --row-alt: #190736;
+        --t: #ffeaff;
+        --m: #cca2e3;
+        --a: #ff2bd6;
+        --b: #00f5d4;
+        --on-a: #090114;
+        --border: rgba(255, 43, 214, 0.25);
+        --glass: rgba(10, 2, 24, 0.84);
+        --shadow: 0 14px 38px rgba(255, 43, 214, 0.18);
+        --done-bg: rgba(0, 245, 212, 0.12);
+        --done-border: rgba(0, 245, 212, 0.5);
+        --done-text: #7efce8;
+        --later-bg: rgba(250, 204, 21, 0.12);
+        --later-border: rgba(250, 204, 21, 0.45);
+        --stuck-bg: rgba(255, 59, 107, 0.14);
+        --stuck-border: rgba(255, 59, 107, 0.52);
+        --variant-bg: rgba(8, 2, 20, 0.72);
+        --sym-opacity: 0.16;
+      }
+
+      [data-theme="yellow"] {
+        --bg: #fef9c3;
+        --bg2: #fef08a;
+        --c: #ffffff;
+        --c2: #fffef4;
+        --row-alt: #fefce8;
+        --t: #292524;
+        --m: #713f12;
+        --a: #ca8a04;
+        --b: #eab308;
+        --on-a: #ffffff;
+        --border: rgba(161, 98, 7, 0.2);
+        --glass: rgba(254, 249, 195, 0.9);
+        --shadow: 0 12px 28px rgba(133, 77, 14, 0.11);
+        --easy: #15803d;
+        --med: #b45309;
+        --hard: #dc2626;
+        --done-bg: rgba(22, 163, 74, 0.13);
+        --done-border: rgba(22, 163, 74, 0.48);
+        --done-text: #14532d;
+        --later-bg: rgba(234, 179, 8, 0.2);
+        --later-border: rgba(202, 138, 4, 0.55);
+        --stuck-bg: rgba(220, 38, 38, 0.11);
+        --stuck-border: rgba(220, 38, 38, 0.45);
+        --variant-bg: #fef9c3;
+        --sym-opacity: 0.16;
+      }
+
+      [data-theme="mint"] {
+        --bg: #ecfdf5;
+        --bg2: #d1fae5;
+        --c: #ffffff;
+        --c2: #f6fef9;
+        --row-alt: #f0fdf4;
+        --t: #052e16;
+        --m: #166534;
+        --a: #16a34a;
+        --b: #059669;
+        --on-a: #ffffff;
+        --border: rgba(22, 101, 52, 0.16);
+        --glass: rgba(236, 253, 245, 0.9);
+        --shadow: 0 12px 28px rgba(5, 46, 22, 0.09);
+        --easy: #15803d;
+        --med: #d97706;
+        --hard: #dc2626;
+        --done-bg: rgba(22, 163, 74, 0.15);
+        --done-border: rgba(22, 163, 74, 0.52);
+        --done-text: #14532d;
+        --later-bg: rgba(217, 119, 6, 0.12);
+        --later-border: rgba(217, 119, 6, 0.45);
+        --stuck-bg: rgba(220, 38, 38, 0.11);
+        --stuck-border: rgba(220, 38, 38, 0.45);
+        --variant-bg: #dcfce7;
+        --sym-opacity: 0.15;
+      }
+
+      [data-theme="sky"] {
+        --bg: #eff8ff;
+        --bg2: #dbeafe;
+        --c: #ffffff;
+        --c2: #f8fbff;
+        --row-alt: #f0f9ff;
+        --t: #082f49;
+        --m: #0369a1;
+        --a: #0284c7;
+        --b: #2563eb;
+        --on-a: #ffffff;
+        --border: rgba(2, 132, 199, 0.18);
+        --glass: rgba(239, 248, 255, 0.9);
+        --shadow: 0 12px 28px rgba(8, 47, 73, 0.09);
+        --easy: #16a34a;
+        --med: #d97706;
+        --hard: #dc2626;
+        --done-bg: rgba(22, 163, 74, 0.13);
+        --done-border: rgba(22, 163, 74, 0.48);
+        --done-text: #14532d;
+        --later-bg: rgba(217, 119, 6, 0.12);
+        --later-border: rgba(217, 119, 6, 0.45);
+        --stuck-bg: rgba(220, 38, 38, 0.11);
+        --stuck-border: rgba(220, 38, 38, 0.45);
+        --variant-bg: #e0f2fe;
+        --sym-opacity: 0.15;
+      }
+
+      [data-theme="pink"] {
+        --bg: #fce7f3;
+        --bg2: #fbcfe8;
+        --c: #fff1f7;
+        --c2: #ffe4f1;
+        --row-alt: #fdf2f8;
+        --t: #500724;
+        --m: #9d174d;
+        --a: #db2777;
+        --b: #ec4899;
+        --on-a: #ffffff;
+        --border: rgba(190, 24, 93, 0.2);
+        --glass: rgba(252, 231, 243, 0.9);
+        --shadow: 0 12px 28px rgba(131, 24, 67, 0.11);
+        --easy: #15803d;
+        --med: #c2410c;
+        --hard: #be123c;
+        --done-bg: rgba(22, 163, 74, 0.13);
+        --done-border: rgba(22, 163, 74, 0.48);
+        --done-text: #14532d;
+        --later-bg: rgba(217, 119, 6, 0.13);
+        --later-border: rgba(217, 119, 6, 0.45);
+        --stuck-bg: rgba(225, 29, 72, 0.14);
+        --stuck-border: rgba(225, 29, 72, 0.5);
+        --variant-bg: #fbcfe8;
+        --sym-opacity: 0.16;
+      }
+
+      [data-theme="forest"] {
+        --bg: #05140d;
+        --bg2: #0a2418;
+        --c: #0e2d1f;
+        --c2: #143a28;
+        --row-alt: #113424;
+        --t: #e7f8ef;
+        --m: #8fc1a7;
+        --a: #22c55e;
+        --b: #a3e635;
+        --on-a: #04150b;
+        --border: rgba(34, 197, 94, 0.22);
+        --glass: rgba(5, 20, 13, 0.85);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+        --done-bg: rgba(34, 197, 94, 0.17);
+        --done-border: rgba(34, 197, 94, 0.55);
+        --done-text: #86efac;
+        --variant-bg: rgba(4, 15, 10, 0.65);
+        --sym-opacity: 0.15;
+      }
+
+      [data-theme="ocean"] {
+        --bg: #041221;
+        --bg2: #092038;
+        --c: #0c2947;
+        --c2: #12365c;
+        --row-alt: #103052;
+        --t: #e6f4ff;
+        --m: #8cb7d9;
+        --a: #0ea5e9;
+        --b: #2dd4bf;
+        --on-a: #041421;
+        --border: rgba(14, 165, 233, 0.24);
+        --glass: rgba(4, 18, 33, 0.85);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+        --variant-bg: rgba(3, 14, 26, 0.65);
+        --sym-opacity: 0.15;
+      }
+
+      [data-theme="mono"] {
+        --bg: #0a0a0b;
+        --bg2: #141416;
+        --c: #18181b;
+        --c2: #222226;
+        --row-alt: #1d1d21;
+        --t: #fafafa;
+        --m: #a1a1aa;
+        --a: #e4e4e7;
+        --b: #d4d4d8;
+        --on-a: #09090b;
+        --border: rgba(255, 255, 255, 0.15);
+        --glass: rgba(12, 12, 14, 0.86);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+        --variant-bg: rgba(9, 9, 11, 0.72);
+        --sym-opacity: 0.15;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--t);
+        font: 15px/1.55 "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        overflow-x: hidden;
+        transition: background 0.45s ease, color 0.35s ease;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--b);
+        outline-offset: 2px;
+      }
+
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(85px);
+        opacity: 0.22;
+        will-change: transform;
+      }
+
+      .blob-1 {
+        width: 46vw;
+        height: 46vw;
+        max-width: 560px;
+        max-height: 560px;
+        top: -12%;
+        left: -10%;
+        background: radial-gradient(circle, var(--a), transparent 70%);
+        animation: drift1 22s ease-in-out infinite alternate;
+      }
+
+      .blob-2 {
+        width: 42vw;
+        height: 42vw;
+        max-width: 520px;
+        max-height: 520px;
+        bottom: -10%;
+        right: -8%;
+        background: radial-gradient(circle, var(--b), transparent 70%);
+        animation: drift2 26s ease-in-out infinite alternate;
+      }
+
+      .blob-3 {
+        width: 32vw;
+        height: 32vw;
+        max-width: 420px;
+        max-height: 420px;
+        top: 42%;
+        left: 55%;
+        background: radial-gradient(circle, var(--a), var(--b), transparent 72%);
+        opacity: 0.14;
+        animation: drift3 30s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift1 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(12vw, 10vh) scale(1.15); }
+      }
+      @keyframes drift2 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(-14vw, -12vh) scale(1.12); }
+      }
+      @keyframes drift3 {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        100% { transform: translate(-16vw, 8vh) rotate(25deg); }
+      }
+
+      .sym-wrap {
+        position: absolute;
+        will-change: transform;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sym-inner {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-weight: 700;
+        color: var(--t);
+        opacity: var(--sym-opacity);
+        user-select: none;
+        will-change: transform;
+        transition: opacity 0.25s ease, color 0.25s ease, filter 0.25s ease;
+        animation: symFloat var(--dur, 18s) ease-in-out infinite alternate;
+      }
+
+      .sym-inner svg {
+        display: block;
+        overflow: visible;
+      }
+
+      .sym-wrap.near .sym-inner {
+        opacity: calc(var(--sym-opacity) * 2.5);
+        color: var(--a);
+        filter: drop-shadow(0 0 10px var(--a));
+      }
+
+      @keyframes symFloat {
+        0% { transform: translateY(0px) rotate(var(--r0, -6deg)); }
+        100% { transform: translateY(-24px) rotate(var(--r1, 8deg)); }
+      }
+
+      #g {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--a), transparent 68%);
+        opacity: 0.16;
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 0.14s ease-out;
+        will-change: transform;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: var(--glass);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--t);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-size: 16px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--a), var(--b));
+        color: var(--on-a);
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        background: linear-gradient(90deg, var(--t), var(--a));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .theme-pills {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .theme-pill {
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        line-height: 1.3;
+      }
+
+      .theme-pill:hover {
+        transform: translateY(-1px);
+      }
+
+      .theme-pill.active {
+        box-shadow: 0 0 0 2px var(--t);
+        transform: scale(1.04);
+      }
+
+      .btn {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--t);
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 7px 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--a);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--a), var(--b));
+        color: var(--on-a);
+        border-color: transparent;
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+        border-color: transparent;
+      }
+
+      .btn-sm {
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+
+      .sync-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--c);
+        color: var(--m);
+      }
+
+      .sync-pill.online {
+        color: var(--b);
+        border-color: var(--b);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+
+      section {
+        margin-bottom: 56px;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .sec-title {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .sec-sub {
+        margin: 4px 0 0;
+        color: var(--m);
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 68px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 16px 32px;
+        position: relative;
+      }
+
+      .hero-inner {
+        max-width: 900px;
+        will-change: transform, opacity;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--c);
+        border: 1px solid var(--border);
+        color: var(--a);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      .hero-quote {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 56px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        background: linear-gradient(125deg, var(--t) 10%, var(--a) 60%, var(--b) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-author {
+        margin: 18px 0 0;
+        font-size: 16px;
+        color: var(--m);
+        font-weight: 600;
+      }
+
+      .hero-actions {
+        margin-top: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .scroll-cue {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--m);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        animation: bounceCue 2.2s ease-in-out infinite;
+      }
+
+      @keyframes bounceCue {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, 8px); }
+      }
+
+      .reveal {
+        opacity: 0;
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal-up { transform: translateY(28px); }
+      .reveal-left { transform: translateX(-36px); }
+      .reveal-right { transform: translateX(36px); }
+      .reveal-zoom { transform: scale(0.94); }
+
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 520px) {
+        .stats-grid { grid-template-columns: 1fr; }
+      }
+
+      .stat-card {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--a);
+      }
+
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--a), var(--b));
+      }
+
+      .stat-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--m);
+      }
+
+      .stat-val {
+        font-size: clamp(28px, 3.2vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 8px 0 6px;
+        color: var(--t);
+      }
+
+      .stat-val span.accent {
+        color: var(--a);
+      }
+
+      .stat-meta {
+        font-size: 13px;
+        color: var(--m);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .rank-pill {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--bg2);
+        color: var(--a);
+        border: 1px solid var(--border);
+      }
+
+      .bar {
+        height: 8px;
+        background: rgba(148, 160, 199, 0.2);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--a), var(--b));
+        transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+        gap: 12px;
+      }
+
+      .topic-card {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 14px 16px;
+        text-align: left;
+        cursor: pointer;
+        color: var(--t);
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .topic-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--a);
+      }
+
+      .topic-card.active {
+        background: var(--c2);
+        border-color: var(--a);
+        box-shadow: 0 0 0 1.5px var(--a), var(--shadow);
+      }
+
+      .topic-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topic-title-group {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .topic-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        color: var(--a);
+        flex-shrink: 0;
+      }
+
+      .topic-card.active .topic-icon {
+        background: linear-gradient(135deg, var(--a), var(--b));
+        color: var(--on-a);
+        border-color: transparent;
+      }
+
+      .topic-name {
+        font-weight: 700;
+        font-size: 14.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topic-pct {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--a);
+        flex-shrink: 0;
+      }
+
+      .topic-counts {
+        font-size: 12px;
+        color: var(--m);
+      }
+
+      .potd-card {
+        background: linear-gradient(135deg, var(--c), var(--c2));
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .potd-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        padding: 1.5px;
+        background: linear-gradient(120deg, var(--a), var(--b));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .potd-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .potd-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--a);
+        margin-bottom: 10px;
+      }
+
+      .potd-title {
+        margin: 0 0 10px;
+        font-size: clamp(20px, 2.8vw, 28px);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .potd-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--m);
+        font-size: 13px;
+      }
+
+      .tag-chip {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--t);
+      }
+
+      .potd-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-bar {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .seg-group {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 3px;
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+
+      .seg-btn {
+        border: none;
+        background: transparent;
+        color: var(--m);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+
+      .seg-btn:hover {
+        color: var(--t);
+      }
+
+      .seg-btn.active {
+        background: var(--a);
+        color: var(--on-a);
+      }
+
+      .search-input,
+      .text-input {
+        font: inherit;
+        font-size: 14px;
+        color: var(--t);
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        min-width: 220px;
+        flex: 1;
+      }
+
+      .toggle-btn {
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        color: var(--m);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.18s ease;
+      }
+
+      .toggle-btn.active {
+        background: var(--a);
+        color: var(--on-a);
+        border-color: transparent;
+      }
+
+      .pattern-card {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .pattern-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .pattern-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .pattern-prog {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 180px;
+      }
+
+      .pattern-prog .bar {
+        flex: 1;
+        margin-top: 0;
+        min-width: 90px;
+      }
+
+      .p-row {
+        background: var(--c2);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--m);
+        border-radius: 13px;
+        padding: 12px 14px;
+        margin-top: 10px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease, border-color 0.25s ease;
+      }
+
+      .p-row:nth-of-type(even) {
+        background: var(--row-alt);
+      }
+
+      .p-row:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .p-row.diff-E { border-left-color: var(--easy); }
+      .p-row.diff-M { border-left-color: var(--med); }
+      .p-row.diff-H { border-left-color: var(--hard); }
+
+      .p-row.is-anchor {
+        position: relative;
+        border: 1.5px solid transparent;
+        border-left: 5px solid var(--a);
+        background:
+          linear-gradient(var(--c2), var(--c2)) padding-box,
+          linear-gradient(110deg, var(--a), var(--b)) border-box;
+      }
+
+      .anchor-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--a), var(--b));
+        color: var(--on-a);
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+
+      .p-row.status-later {
+        background: var(--later-bg);
+        border-color: var(--later-border);
+        border-left-color: var(--med);
+      }
+
+      .p-row.status-stuck {
+        background: var(--stuck-bg);
+        border-color: var(--stuck-border);
+        border-left-color: var(--hard);
+      }
+
+      .p-row.status-done {
+        background: var(--done-bg);
+        border-color: var(--done-border);
+        border-left-color: var(--easy);
+      }
+
+      .p-row.status-done .p-title-link,
+      .p-row.status-done .p-title-text {
+        color: var(--done-text);
+        opacity: 0.72;
+        text-decoration: line-through;
+      }
+
+      .p-row.status-done .diff-pill {
+        background: rgba(34, 197, 94, 0.22);
+        color: var(--done-text);
+        border-color: var(--done-border);
+      }
+
+      .p-row.status-done .note-btn {
+        color: var(--done-text);
+        border-color: var(--done-border);
+      }
+
+      .p-main {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .plat-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      .plat-link:hover {
+        transform: scale(1.08);
+        border-color: var(--a);
+      }
+
+      .plat-link img {
+        width: 18px;
+        height: 18px;
+        border-radius: 3px;
+        display: block;
+      }
+
+      .p-info {
+        flex: 1;
+        min-width: 190px;
+      }
+
+      .p-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-weight: 600;
+        font-size: 14.5px;
+      }
+
+      .p-done-check {
+        display: inline-flex;
+        align-items: center;
+        color: var(--easy);
+        flex-shrink: 0;
+      }
+
+      .p-title-link {
+        color: var(--t);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .p-title-link:hover {
+        color: var(--a);
+        text-decoration: underline;
+      }
+
+      .p-num {
+        color: var(--m);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        margin-right: 4px;
+      }
+
+      .stuck-reason {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--hard);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px dashed rgba(239, 68, 68, 0.35);
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+
+      .stuck-reason:hover {
+        background: rgba(239, 68, 68, 0.18);
+      }
+
+      .p-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .diff-pill {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        letter-spacing: 0.04em;
+        border: 1px solid transparent;
+      }
+
+      .diff-pill.E {
+        color: var(--easy);
+        background: rgba(34, 197, 94, 0.14);
+        border-color: rgba(34, 197, 94, 0.3);
+      }
+      .diff-pill.M {
+        color: var(--med);
+        background: rgba(245, 158, 11, 0.14);
+        border-color: rgba(245, 158, 11, 0.3);
+      }
+      .diff-pill.H {
+        color: var(--hard);
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+
+      .status-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 3px;
+      }
+
+      .s-icon-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: none;
+        background: transparent;
+        color: var(--m);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.16s ease, color 0.16s ease, transform 0.15s ease;
+      }
+
+      .s-icon-btn:hover {
+        color: var(--t);
+        transform: scale(1.08);
+      }
+
+      .s-icon-btn.active-todo {
+        background: rgba(148, 160, 199, 0.24);
+        color: var(--t);
+      }
+      .s-icon-btn.active-done {
+        background: var(--easy);
+        color: #ffffff;
+      }
+      .s-icon-btn.active-later {
+        background: var(--med);
+        color: #ffffff;
+      }
+      .s-icon-btn.active-stuck {
+        background: var(--hard);
+        color: #ffffff;
+      }
+
+      .note-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        color: var(--m);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        position: relative;
+        padding: 0;
+        transition: border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .note-btn:hover,
+      .note-btn.open {
+        border-color: var(--a);
+        color: var(--t);
+      }
+
+      .note-dot {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--a);
+        box-shadow: 0 0 0 2px var(--bg2);
+      }
+
+      .inline-drawer {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+        animation: drawerIn 0.22s ease-out;
+      }
+
+      @keyframes drawerIn {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .stuck-input {
+        width: 100%;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--t);
+        background: var(--bg);
+        border: 1.5px solid var(--hard);
+        border-radius: 9px;
+        padding: 8px 12px;
+      }
+
+      .note-textarea {
+        width: 100%;
+        min-height: 72px;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--t);
+        background: var(--bg);
+        border: 1.5px solid var(--a);
+        border-radius: 9px;
+        padding: 8px 12px;
+        resize: vertical;
+      }
+
+      .variants-footer {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .standalone-pill {
+        font-size: 12px;
+        color: var(--m);
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+      }
+
+      .variants-panel {
+        margin-top: 14px;
+        margin-left: 16px;
+        padding: 14px 14px 14px 18px;
+        background: var(--variant-bg);
+        border: 1px solid var(--border);
+        border-left: 2px dotted var(--a);
+        border-radius: 14px;
+        position: relative;
+        animation: drawerIn 0.24s ease-out;
+      }
+
+      .variants-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .variants-title {
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--a);
+        margin: 0;
+      }
+
+      /* Dedicated Revisit Reminder Section */
+      .revisit-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 820px) {
+        .revisit-columns { grid-template-columns: 1fr; }
+      }
+
+      .revisit-panel {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .revisit-panel.stuck-panel {
+        border-top: 3px solid var(--hard);
+      }
+
+      .revisit-panel.later-panel {
+        border-top: 3px solid var(--med);
+      }
+
+      .revisit-panel h3 {
+        margin: 0 0 14px;
+        font-size: 17px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .revisit-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .revisit-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: var(--c2);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--med);
+        flex-wrap: wrap;
+      }
+
+      .revisit-card.stuck {
+        background: var(--stuck-bg);
+        border-color: var(--stuck-border);
+        border-left-color: var(--hard);
+      }
+
+      .revisit-card.later {
+        background: var(--later-bg);
+        border-color: var(--later-border);
+        border-left-color: var(--med);
+      }
+
+      .revisit-info {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .revisit-title {
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .revisit-meta {
+        font-size: 12px;
+        color: var(--m);
+        margin-top: 3px;
+      }
+
+      .revisit-reason {
+        font-size: 12.5px;
+        color: var(--hard);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      .extras-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .extras-grid { grid-template-columns: 1fr; }
+      }
+
+      .extra-card {
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .extra-card h3 {
+        margin: 0 0 14px;
+        font-size: 17px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .diff-breakdown-row {
+        margin-bottom: 12px;
+      }
+
+      .diff-breakdown-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .diff-bd-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .heatmap {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 6px;
+      }
+
+      @media (max-width: 500px) {
+        .heatmap { grid-template-columns: repeat(6, 1fr); }
+      }
+
+      .hm-cell {
+        aspect-ratio: 1;
+        border-radius: 6px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--m);
+        transition: transform 0.15s ease;
+      }
+
+      .hm-cell:hover {
+        transform: scale(1.1);
+      }
+
+      .hm-1 { background: rgba(34, 197, 94, 0.25); color: var(--t); border-color: rgba(34, 197, 94, 0.45); }
+      .hm-2 { background: rgba(34, 197, 94, 0.52); color: var(--t); border-color: rgba(34, 197, 94, 0.72); }
+      .hm-3 { background: var(--easy); color: #ffffff; border-color: var(--easy); }
+
+      .badges-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 480px) {
+        .badges-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      .badge-item {
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        text-align: center;
+        opacity: 0.56;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .badge-item.unlocked {
+        opacity: 1;
+        background: linear-gradient(135deg, var(--c2), var(--bg2));
+        border-color: var(--a);
+      }
+
+      .badge-num {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--a);
+      }
+
+      .badge-lbl {
+        font-size: 11px;
+        color: var(--m);
+        margin-top: 2px;
+      }
+
+      .custom-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 36px 20px 48px;
+        text-align: center;
+        color: var(--m);
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-footer p {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+
+      .gate-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(5, 7, 16, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .gate-overlay.hidden {
+        display: none;
+      }
+
+      .gate-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--c);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .gate-card h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .gate-card p {
+        margin: 0 0 18px;
+        color: var(--m);
+        font-size: 14px;
+      }
+
+      .gate-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .gate-error {
+        color: var(--hard);
+        font-size: 13px;
+        font-weight: 600;
+        min-height: 18px;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        z-index: 120;
+        background: var(--c2);
+        color: var(--t);
+        border: 1px solid var(--a);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity 0.24s ease, transform 0.24s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 640px) {
+        .header-inner { padding: 10px 14px; }
+        main { padding: 0 14px 56px; }
+        .potd-card { padding: 18px; }
+        .variants-panel { margin-left: 8px; padding: 12px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        #g { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div id="symbols-layer"></div>
+    </div>
+    <div id="g" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="brand-title">1000+ DSA Problem Solver</span>
+        </a>
+
+        <div class="header-controls">
+          <div class="theme-pills" role="group" aria-label="Theme picker" id="theme-swatches"></div>
+          <span id="sync-status" class="sync-pill">Local</span>
+          <button type="button" class="btn btn-sm" id="profile-btn" title="Switch student profile">
+            Profile: <span id="profile-label">—</span>
+          </button>
+          <button type="button" class="btn btn-sm" id="push-btn" title="Enable push notifications">Notify</button>
+          <button type="button" class="btn btn-sm" id="export-btn" title="Export progress as JSON">Export JSON</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app">
+      <section id="hero" class="hero">
+        <div class="hero-inner" id="hero-parallax">
+          <div class="hero-eyebrow" id="hero-eyebrow">Quote of the Day</div>
+          <blockquote class="hero-quote" id="hero-quote"></blockquote>
+          <p class="hero-author" id="hero-author"></p>
+          <div class="hero-actions">
+            <a href="#stats-sec" class="btn btn-primary">Explore Progress</a>
+            <a href="#topic-detail-sec" class="btn">Jump to Problems</a>
+            <a href="#revisit-sec" class="btn" id="hero-revisit-btn">Stuck &amp; Later</a>
+          </div>
+        </div>
+        <a href="#stats-sec" class="scroll-cue" aria-label="Scroll to dashboard">
+          <span>Scroll</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </section>
+
+      <section id="stats-sec" class="reveal reveal-up">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Progress Overview</h2>
+            <p class="sec-sub">Move at your own pace — every solved problem compounds your skill.</p>
+          </div>
+          <a href="#revisit-sec" class="btn btn-sm" id="revisit-jump-btn">Review Stuck &amp; Later ↓</a>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+      <section id="topics-sec" class="reveal reveal-left">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Topics</h2>
+            <p class="sec-sub">Select any topic below to inspect its patterns, anchor problems, and variants.</p>
+          </div>
+        </div>
+        <div class="topics-grid" id="topics-grid"></div>
+      </section>
+
+      <section id="potd-sec" class="reveal reveal-zoom">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Problem of the Day</h2>
+            <p class="sec-sub">A fresh unsolved challenge selected daily.</p>
+          </div>
+        </div>
+        <div id="potd-wrap"></div>
+      </section>
+
+      <section id="topic-detail-sec" class="reveal reveal-right">
+        <div id="topic-detail"></div>
+      </section>
+
+      <section id="revisit-sec" class="reveal reveal-left">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Revisit Queue: Stuck &amp; Solve Later</h2>
+            <p class="sec-sub">Every problem you marked Stuck or Later stays right here so you never forget to finish it.</p>
+          </div>
+        </div>
+        <div id="revisit-wrap"></div>
+      </section>
+
+      <section id="extras-sec" class="reveal reveal-up">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Insights &amp; Milestones</h2>
+            <p class="sec-sub">Difficulty balance, 30-day activity, milestone badges, and where you left off.</p>
+          </div>
+        </div>
+        <div class="extras-grid" id="extras-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Master patterns, embrace tough problems, and keep building at your own pace.</p>
+      <a href="#hero" class="btn btn-sm">Back to top</a>
+    </footer>
+
+    <div id="profile-gate" class="gate-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <h2 id="gate-title">1000+ DSA Problem Solver</h2>
+        <p>Enter your student profile code to load and sync your progress. Works online and offline.</p>
+        <form id="gate-form" class="gate-form">
+          <input
+            id="gate-input"
+            class="text-input"
+            type="text"
+            autocomplete="username"
+            placeholder="e.g. alex-cs101 or roll-204"
+            aria-label="Student profile code"
+          />
+          <div id="gate-error" class="gate-error" role="alert"></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" id="gate-cancel" class="btn hidden">Cancel</button>
+            <button type="submit" class="btn btn-primary">Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="problems.js"></script>
+    <script src="p2.js"></script>
+    <script src="p3.js"></script>
+    <script src="p4.js"></script>
+    <script src="p5.js"></script>
+    <script src="p6.js"></script>
+    <script src="p7.js"></script>
+    <script src="p8.js"></script>
+    <script>
+      const VAPID = "BODd3X1mBxFHjI3EG5ZdZvstAGehbi8VICPkpv1CKzLPlP-5xutT_p_adVWsTqKNAuvtMK4H01LiEg4InxrB2BM";
+
+      const ALL = [];
+      const DATA = typeof D !== "undefined" ? D : [];
+      DATA.forEach(
+        (g) =>
+          (g[2] = g[2].map((s) => {
+            let m = s.match(/^(\*?)(\d+) (.+) (E|M|H)$/),
+              p;
+            if (m) p = [+m[2], m[3], m[4], m[1], "L"];
+            else {
+              const a = s.split("|"),
+                c = a[0] == "C";
+              p = [
+                a[0] + a[1],
+                c ? a[2] : a[1],
+                a[c ? 3 : 2],
+                "",
+                a[0],
+                c ? a[1] : "",
+              ];
+            }
+            ALL.push(p);
+            return p;
+          })),
+      );
+
+      const DM = {
+        L: "leetcode.com",
+        G: "geeksforgeeks.org",
+        C: "codeforces.com",
+        S: "cses.fi",
+      };
+
+      const PLAT_LABELS = {
+        L: "Core Set",
+        G: "GFG",
+        C: "Codeforces",
+        S: "CSES",
+      };
+
+      const lk = (p) =>
+        p[4] == "L"
+          ? `https://leetcode.com/problemset/?search=${p[0]}`
+          : p[4] == "C"
+            ? `https://codeforces.com/problemset/problem/${p[5].replace(/(\d+)(.+)/, "$1/$2")}`
+            : `https://www.google.com/search?q=${encodeURIComponent(p[1] + " " + DM[p[4]])}`;
+
+      const lg = (p) => {
+        if (!p[4]) return "";
+        const tip = p[4] === "L" ? "Open problem" : `Open on ${PLAT_LABELS[p[4]] || DM[p[4]]}`;
+        return `<a class="plat-link" href="${lk(p)}" target="_blank" rel="noopener noreferrer" title="${tip}" aria-label="${tip}"><img src="https://www.google.com/s2/favicons?domain=${DM[p[4]]}&sz=32" width="18" height="18" alt=""></a>`;
+      };
+
+      const QUOTES = [
+        ["Small daily improvements over time lead to stunning results.", ""],
+        ["Discipline is choosing between what you want now and what you want most.", ""],
+        ["First, solve the problem. Then, write the code.", "John Johnson"],
+        ["It always seems impossible until it's done.", "Nelson Mandela"],
+        ["Success is the sum of small efforts, repeated day in and day out.", "Robert Collier"],
+        ["We are what we repeatedly do. Excellence, then, is not an act, but a habit.", "Will Durant"],
+        ["I have not failed. I've just found 10,000 ways that won't work.", "Thomas Edison"],
+        ["Fall seven times, stand up eight.", "Japanese Proverb"],
+        ["Simplicity is prerequisite for reliability.", "Edsger W. Dijkstra"],
+        ["Whether you think you can, or you think you can't, you're right.", "Henry Ford"],
+        ["Do not pray for an easy life, pray for the strength to endure a difficult one.", "Bruce Lee"],
+        ["You miss 100% of the shots you don't take.", "Wayne Gretzky"],
+        ["Every expert was once a beginner who refused to quit.", ""],
+        ["Hard problems are the whetstone on which sharp minds are forged.", ""],
+        ["Consistency beats intensity when intensity fades after a week.", ""],
+        ["Confusion is the first step toward clarity—stay in the problem a little longer.", ""],
+        ["A solved problem teaches confidence; a stuck problem teaches depth.", ""],
+        ["Master the pattern, and a hundred unfamiliar problems suddenly look familiar.", ""],
+        ["Don't fear the blank screen. Break the problem into the smallest piece you can verify.", ""],
+        ["Progress is rarely linear; keep showing up during the flat stretches.", ""],
+        ["The pain of discipline weighs ounces; the pain of regret weighs tons.", ""],
+        ["Slow is smooth, and smooth becomes fast.", ""],
+        ["One thoughtful problem deeply understood beats ten solutions copied.", ""],
+        ["Struggle is not a sign you lack talent—it is the literal mechanism of growth.", ""],
+        ["Show up on the days you feel sharpest, and especially on the days you don't.", ""],
+        ["Time complexity rewards clarity of thought before speed of typing.", ""],
+        ["Failure is data. Inspect the edge case, adjust your invariant, and run again.", ""],
+        ["Great problem solvers aren't born knowing tricks; they built a library of invariants.", ""],
+        ["Focus on the next step in front of you, not the height of the whole staircase.", ""],
+        ["Your future self is built by the quiet focus you protect today.", ""],
+        ["Patience with a difficult bug is a superpower in disguise.", ""],
+        ["Motivation starts the engine; habit keeps the wheels turning.", ""],
+        ["Write the brute force first if you must—momentum turns rough ideas into optimal ones.", ""],
+        ["What feels impossible this month becomes your warm-up next quarter.", ""],
+        ["Treat every wrong answer as a free lesson on a boundary condition you hadn't seen.", ""],
+        ["Greatness is hidden in the mundane repetitions nobody else sees.", ""],
+        ["Depth comes from revisiting the problems that defeated you yesterday.", ""],
+        ["Protect your streak not out of guilt, but out of pride in your craft.", ""],
+        ["When a problem seems chaotic, look for what stays invariant.", ""],
+        ["Don't compare your chapter two to someone else's chapter twenty.", ""],
+        ["Hard work compounds quietly until people call the result talent.", ""],
+        ["Every edge case you catch by hand strengthens your intuition forever.", ""],
+        ["If the path ahead looks foggy, take one deliberate step and trace it on paper.", ""],
+        ["Comfort never produced mastery. Lean into the medium and hard ones.", ""],
+        ["Clarity of thought shows up as simplicity of code.", ""],
+        ["A single insight unlocked today unlocks five problems tomorrow.", ""],
+        ["Keep your standards high and your ego low.", ""],
+        ["Learn from every solution—especially the ones you couldn't find on your own.", ""],
+        ["Ten focused minutes beat an hour of distracted scrolling.", ""],
+        ["Growth begins the moment you stop avoiding the topic that intimidates you.", ""],
+        ["Test your assumptions ruthlessly before trusting your first intuition.", ""],
+        ["Build the habit first; the speed and rating will follow naturally.", ""],
+        ["Never underestimate the cumulative power of solving just one more.", ""],
+        ["You don't need endless hours—you need uninterrupted focus.", ""],
+        ["Mistakes made in practice are victories saved for later.", ""],
+        ["Think with a pen before you type with a keyboard.", ""],
+        ["Persistence turns daunting graphs and trees into second nature.", ""],
+        ["Respect the fundamentals; advanced techniques are just fundamentals combined.", ""],
+        ["A setback only ends your momentum if you let it decide tomorrow.", ""],
+        ["Curiosity asks why it works; mastery asks when it breaks.", ""],
+        ["Stay humble when problems feel easy, and stubborn when they feel hard.", ""],
+        ["Every great engineer spent countless hours untangling off-by-one errors.", ""],
+        ["Measure your progress against who you were before you started.", ""],
+        ["Keep the promise you made to yourself when nobody is watching.", ""],
+        ["Good solutions work; great solutions teach you something new.", ""],
+        ["When stuck, shrink the input until you can see the pattern with your own eyes.", ""],
+        ["Effort is the currency that buys intuition.", ""],
+        ["Don't rush past the solution—ask why this data structure fits better than any other.", ""],
+        ["Your comfort zone is a pleasant place, but nothing grows there.", ""],
+        ["The best time to strengthen your weakest topic is today.", ""],
+        ["Turn frustration into curiosity: what exactly broke my assumption?", ""],
+        ["True confidence comes from preparation you can verify.", ""],
+        ["Little by little, a little becomes a lot.", ""],
+        ["Work quietly, track honestly, and let your growth speak.", ""],
+        ["Every recursion tree looks clearer once you trust the base case.", ""],
+        ["There are no shortcuts to places worth going.", ""],
+        ["Do the hard thing first while your mind is fresh.", ""],
+        ["A clear invariant is worth a thousand lines of guesswork.", ""],
+        ["Repetition without reflection is motion; repetition with reflection is mastery.", ""],
+        ["Hold the vision, trust the daily process.", ""],
+        ["Even a single solved problem today keeps the flywheel spinning.", ""],
+        ["Be stubborn about your goals and flexible about your approach.", ""],
+        ["Difficult roads often lead to the strongest foundations.", ""],
+        ["The mind adapts to whatever difficulty you consistently ask it to carry.", ""],
+        ["Never confuse a temporary plateau with a permanent limit.", ""],
+        ["Ask better questions of the problem, and the algorithm will reveal itself.", ""],
+        ["Strength grows in the moments you think you're stuck and keep thinking anyway.", ""],
+        ["Revisit your stuck list—turning red into green is the sweetest progress.", ""],
+        ["Care about why a solution works, not just whether it passes.", ""],
+        ["Momentum is fragile to start and unstoppable once protected.", ""],
+        ["One step forward every day beats sprinting once a month.", ""],
+        ["Errors are stepping stones when you read them closely.", ""],
+        ["Sharpen your thinking on problems slightly above your current reach.", ""],
+        ["Mastery is built in the quiet hours of deliberate practice.", ""],
+        ["Keep showing up; compounding takes care of the rest.", ""],
+        ["Simplicity is earned through deep understanding.", ""],
+        ["Every tough problem solved expands what you believe you can handle.", ""],
+        ["Don't wait for inspiration—begin, and inspiration will catch up.", ""],
+        ["Greatness is a daily decision, not a single event.", ""],
+        ["Trace the example, spot the constraint, choose the structure, verify the edge.", ""],
+        ["You are closer to understanding than you were five minutes ago.", ""],
+        ["Stay patient with the process and relentless with your curiosity.", ""],
+        ["Today's struggle is tomorrow's reflex.", ""],
+        ["Finish what you start, and review what challenged you.", ""],
+        ["Make excellence your baseline through steady, honest practice.", ""]
+      ];
+
+      const THEMES = [
+        { id: "dark", label: "Dark", pillBg: "#141930", pillText: "#eef2ff", pillBorder: "#7c5cff" },
+        { id: "light", label: "Light", pillBg: "#ffffff", pillText: "#111827", pillBorder: "#4f46e5" },
+        { id: "neon", label: "Neon", pillBg: "#090218", pillText: "#00f5d4", pillBorder: "#ff2bd6" },
+        { id: "yellow", label: "Yellow", pillBg: "#fef08a", pillText: "#422006", pillBorder: "#ca8a04" },
+        { id: "mint", label: "Mint", pillBg: "#d1fae5", pillText: "#052e16", pillBorder: "#16a34a" },
+        { id: "sky", label: "Sky", pillBg: "#dbeafe", pillText: "#082f49", pillBorder: "#0284c7" },
+        { id: "pink", label: "Pink", pillBg: "#fbcfe8", pillText: "#500724", pillBorder: "#db2777" },
+        { id: "forest", label: "Forest", pillBg: "#0e2d1f", pillText: "#86efac", pillBorder: "#22c55e" },
+        { id: "ocean", label: "Ocean", pillBg: "#0c2947", pillText: "#7dd3fc", pillBorder: "#0ea5e9" },
+        { id: "mono", label: "Mono", pillBg: "#18181b", pillText: "#fafafa", pillBorder: "#a1a1aa" },
+      ];
+
+      const RANKS = [
+        { min: 0, name: "Beginner" },
+        { min: 25, name: "Novice" },
+        { min: 75, name: "Apprentice" },
+        { min: 150, name: "Specialist" },
+        { min: 300, name: "Expert" },
+        { min: 500, name: "Candidate Master" },
+        { min: 800, name: "Master" },
+        { min: 1200, name: "International Master" },
+        { min: 1700, name: "Grandmaster" },
+      ];
+
+      const MILESTONES = [50, 100, 250, 500, 750, 1000];
+      const DIFF_NAMES = { E: "Easy", M: "Medium", H: "Hard" };
+      const PTS = { E: 1, M: 2, H: 3 };
+
+      function topicIcon(name) {
+        const s = (paths) =>
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+        const icons = {
+          "Arrays": s(`<rect x="3" y="8" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="8" rx="1"/><rect x="17" y="8" width="4" height="8" rx="1"/>`),
+          "Sliding Window": s(`<rect x="2" y="6" width="20" height="12" rx="2"/><rect x="6" y="4" width="10" height="16" rx="2"/>`),
+          "Two Pointers": s(`<path d="M4 12h16"/><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/>`),
+          "Hashing": s(`<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>`),
+          "Strings": s(`<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>`),
+          "Linked List": s(`<circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><line x1="7.5" y1="12" x2="9.5" y2="12"/><line x1="14.5" y1="12" x2="16.5" y2="12"/>`),
+          "Binary Search": s(`<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/><line x1="10.5" y1="7.5" x2="10.5" y2="13.5"/>`),
+          "Stack": s(`<rect x="5" y="4" width="14" height="4" rx="1"/><rect x="5" y="10" width="14" height="4" rx="1"/><rect x="5" y="16" width="14" height="4" rx="1"/>`),
+          "Queue": s(`<line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/><path d="M7 12h10l-2-2m2 2l-2 2"/>`),
+          "Heap": s(`<circle cx="12" cy="5" r="2.2"/><circle cx="6.5" cy="13" r="2.2"/><circle cx="17.5" cy="13" r="2.2"/><line x1="10.5" y1="6.8" x2="8" y2="11.2"/><line x1="13.5" y1="6.8" x2="16" y2="11.2"/><line x1="4" y1="19" x2="20" y2="19"/>`),
+          "Prefix Sum": s(`<path d="M18 5H6l6 7-6 7h12"/>`),
+          "Intervals": s(`<line x1="3" y1="7" x2="13" y2="7"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="5" y1="17" x2="17" y2="17"/>`),
+          "Sorting": s(`<line x1="4" y1="18" x2="8" y2="18"/><line x1="4" y1="12" x2="13" y2="12"/><line x1="4" y1="6" x2="19" y2="6"/>`),
+          "Backtracking": s(`<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`),
+          "Recursion": s(`<path d="M21 12a9 9 0 1 1-3.2-6.9"/><polyline points="21 3 21 9 15 9"/>`),
+          "Trees": s(`<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="13" r="2.3"/><circle cx="18" cy="13" r="2.3"/><circle cx="14" cy="20" r="2"/><line x1="10.3" y1="6.7" x2="7.5" y2="11.2"/><line x1="13.7" y1="6.7" x2="16.5" y2="11.2"/><line x1="17" y1="15" x2="15" y2="18.2"/>`),
+          "Graphs": s(`<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><line x1="7.2" y1="6" x2="16.8" y2="6"/><line x1="6.2" y1="7.9" x2="10.8" y2="16.1"/><line x1="17.8" y1="7.9" x2="13.2" y2="16.1"/>`),
+          "DP": s(`<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>`),
+          "Trie": s(`<circle cx="12" cy="4.5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19.5" r="2"/><line x1="10.5" y1="6" x2="7.5" y2="10.5"/><line x1="13.5" y1="6" x2="16.5" y2="10.5"/><line x1="6" y1="14" x2="6" y2="17.5"/>`),
+          "Segment/Fenwick": s(`<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="11" width="8" height="4" rx="1"/><rect x="13" y="11" width="8" height="4" rx="1"/><rect x="3" y="18" width="4" height="3" rx="1"/><rect x="9" y="18" width="4" height="3" rx="1"/>`),
+          "Matrix": s(`<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>`),
+          "Bit Manipulation": s(`<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>`),
+          "Greedy": s(`<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`),
+          "Math": s(`<path d="M6 7h12"/><path d="M9 7v11"/><path d="M15 7v8a3 3 0 0 0 3 3"/>`),
+          "Design": s(`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>`),
+          "Game Theory": s(`<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>`),
+          "Geometry": s(`<polygon points="12 4 3 19 21 19"/>`),
+          "★ Mine": s(`<polygon points="12 2 15 8.5 22 9.3 17 14 18.4 21 12 17.5 5.6 21 7 14 2 9.3 9 8.5 12 2"/>`),
+        };
+        return icons[name] || s(`<circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/>`);
+      }
+
+      const $ = (s, root = document) => root.querySelector(s);
+      const esc = (v) =>
+        String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const sanitizeProfile = (c) =>
+        (c || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]+/g, "_")
+          .replace(/^_+|_+$/g, "")
+          .slice(0, 64);
+
+      const dayKey = (ts) => {
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      };
+
+      let S = { st: {}, cu: [], start: Date.now() };
+      let profileCode = localStorage.getItem("dsa_profile") || "";
+      let topic = DATA.length ? DATA[0][0] : "★ Mine";
+      let expandedPatterns = new Set();
+      let openNoteId = null;
+      let stuckInputId = null;
+      let customDiff = "M";
+      let filters = { status: "all", diff: "all", plat: "all", q: "", hideDone: false };
+      let prevStatNums = { done: 0, streak: 0, today: 0, rating: 0 };
+      let statsRevealed = false;
+      let saveTimer = null;
+      let toastTimer = null;
+      let symItems = [];
+
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function initBackground() {
+        const shapes = [
+          // 1. Curly-brace array { 2, 7, 11, 15 }
+          `<svg width="166" height="44" viewBox="0 0 166 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <text x="8" y="28" fill="currentColor" stroke="none" font-size="16" font-weight="700">{ 2, 7, 11, 15 }</text>
+          </svg>`,
+
+          // 2. Indexed Array Boxes [3][1][4][1][5]
+          `<svg width="150" height="48" viewBox="0 0 150 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="5" y="10" width="28" height="24" rx="3"/><rect x="33" y="10" width="28" height="24" rx="3"/>
+            <rect x="61" y="10" width="28" height="24" rx="3"/><rect x="89" y="10" width="28" height="24" rx="3"/>
+            <rect x="117" y="10" width="28" height="24" rx="3"/>
+            <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle">
+              <text x="19" y="26">3</text><text x="47" y="26">1</text><text x="75" y="26">4</text><text x="103" y="26">1</text><text x="131" y="26">5</text>
+              <text x="19" y="45" font-size="8.5" opacity=".7">0</text><text x="47" y="45" font-size="8.5" opacity=".7">1</text><text x="75" y="45" font-size="8.5" opacity=".7">2</text><text x="103" y="45" font-size="8.5" opacity=".7">3</text><text x="131" y="45" font-size="8.5" opacity=".7">4</text>
+            </g>
+          </svg>`,
+
+          // 3. Binary Tree (Left & Right nodes)
+          `<svg width="132" height="106" viewBox="0 0 132 106" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="66" y1="22" x2="36" y2="52"/><line x1="66" y1="22" x2="96" y2="52"/>
+            <line x1="36" y1="52" x2="18" y2="86"/><line x1="36" y1="52" x2="54" y2="86"/>
+            <line x1="96" y1="52" x2="114" y2="86"/>
+            <circle cx="66" cy="18" r="10" fill="var(--bg)"/><circle cx="36" cy="52" r="10" fill="var(--bg)"/><circle cx="96" cy="52" r="10" fill="var(--bg)"/>
+            <circle cx="18" cy="86" r="9" fill="var(--bg)"/><circle cx="54" cy="86" r="9" fill="var(--bg)"/><circle cx="114" cy="86" r="9" fill="var(--bg)"/>
+            <g fill="currentColor" stroke="none" font-size="9" text-anchor="middle">
+              <text x="66" y="21">R</text><text x="36" y="55">L</text><text x="96" y="55">R</text>
+            </g>
+          </svg>`,
+
+          // 4. General Tree (5 nodes)
+          `<svg width="124" height="96" viewBox="0 0 124 96" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="62" y1="18" x2="22" y2="52"/><line x1="62" y1="18" x2="62" y2="52"/><line x1="62" y1="18" x2="102" y2="52"/>
+            <line x1="62" y1="52" x2="62" y2="82"/>
+            <circle cx="62" cy="18" r="9" fill="var(--bg)"/><circle cx="22" cy="52" r="9" fill="var(--bg)"/>
+            <circle cx="62" cy="52" r="9" fill="var(--bg)"/><circle cx="102" cy="52" r="9" fill="var(--bg)"/>
+            <circle cx="62" cy="82" r="8" fill="var(--bg)"/>
+          </svg>`,
+
+          // 5. Binary Search Tree (BST)
+          `<svg width="136" height="104" viewBox="0 0 136 104" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="68" y1="18" x2="36" y2="50"/><line x1="68" y1="18" x2="100" y2="50"/>
+            <line x1="36" y1="50" x2="18" y2="84"/><line x1="36" y1="50" x2="54" y2="84"/>
+            <line x1="100" y1="50" x2="118" y2="84"/>
+            <circle cx="68" cy="18" r="10" fill="var(--bg)"/><circle cx="36" cy="50" r="10" fill="var(--bg)"/><circle cx="100" cy="50" r="10" fill="var(--bg)"/>
+            <circle cx="18" cy="84" r="9" fill="var(--bg)"/><circle cx="54" cy="84" r="9" fill="var(--bg)"/><circle cx="118" cy="84" r="9" fill="var(--bg)"/>
+            <g fill="currentColor" stroke="none" font-size="9" text-anchor="middle">
+              <text x="68" y="21">8</text><text x="36" y="53">3</text><text x="100" y="53">10</text>
+              <text x="18" y="87">1</text><text x="54" y="87">6</text><text x="118" y="87">14</text>
+            </g>
+          </svg>`,
+
+          // 6. Cyclic Graph
+          `<svg width="116" height="108" viewBox="0 0 116 108" fill="none" stroke="currentColor" stroke-width="1.7">
+            <defs><marker id="arC" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7z" fill="currentColor"/></marker></defs>
+            <line x1="34" y1="22" x2="76" y2="22" marker-end="url(#arC)"/>
+            <line x1="92" y1="32" x2="92" y2="74" marker-end="url(#arC)"/>
+            <line x1="82" y1="88" x2="38" y2="88" marker-end="url(#arC)"/>
+            <line x1="24" y1="76" x2="24" y2="34" marker-end="url(#arC)"/>
+            <line x1="33" y1="31" x2="83" y2="79" stroke-dasharray="3 3"/>
+            <circle cx="24" cy="22" r="9" fill="var(--bg)"/><circle cx="92" cy="22" r="9" fill="var(--bg)"/>
+            <circle cx="92" cy="88" r="9" fill="var(--bg)"/><circle cx="24" cy="88" r="9" fill="var(--bg)"/>
+          </svg>`,
+
+          // 7. Acyclic Graph (DAG)
+          `<svg width="144" height="88" viewBox="0 0 144 88" fill="none" stroke="currentColor" stroke-width="1.7">
+            <defs><marker id="arD" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7z" fill="currentColor"/></marker></defs>
+            <line x1="25" y1="40" x2="58" y2="21" marker-end="url(#arD)"/>
+            <line x1="25" y1="48" x2="58" y2="67" marker-end="url(#arD)"/>
+            <line x1="76" y1="22" x2="112" y2="40" marker-end="url(#arD)"/>
+            <line x1="76" y1="66" x2="112" y2="48" marker-end="url(#arD)"/>
+            <circle cx="18" cy="44" r="9" fill="var(--bg)"/>
+            <circle cx="68" cy="18" r="9" fill="var(--bg)"/><circle cx="68" cy="70" r="9" fill="var(--bg)"/>
+            <circle cx="122" cy="44" r="9" fill="var(--bg)"/>
+          </svg>`,
+
+          // 8. Weighted Graph
+          `<svg width="136" height="106" viewBox="0 0 136 106" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="24" y1="28" x2="108" y2="22"/>
+            <line x1="24" y1="28" x2="64" y2="86"/>
+            <line x1="108" y1="22" x2="64" y2="86"/>
+            <line x1="108" y1="22" x2="118" y2="80"/>
+            <circle cx="24" cy="28" r="9" fill="var(--bg)"/><circle cx="108" cy="22" r="9" fill="var(--bg)"/>
+            <circle cx="64" cy="86" r="9" fill="var(--bg)"/><circle cx="118" cy="80" r="8" fill="var(--bg)"/>
+            <g fill="currentColor" stroke="none" font-size="10" font-weight="800">
+              <text x="64" y="18">4</text><text x="34" y="65">7</text><text x="90" y="62">2</text><text x="119" y="54">5</text>
+            </g>
+          </svg>`,
+
+          // 9. Linked List [4|•] -> [8|•] -> [15|∅]
+          `<svg width="186" height="44" viewBox="0 0 186 44" fill="none" stroke="currentColor" stroke-width="1.6">
+            <defs><marker id="arL" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7z" fill="currentColor"/></marker></defs>
+            <rect x="4" y="9" width="42" height="24" rx="4"/><line x1="30" y1="9" x2="30" y2="33"/>
+            <line x1="46" y1="21" x2="64" y2="21" marker-end="url(#arL)"/>
+            <rect x="66" y="9" width="42" height="24" rx="4"/><line x1="92" y1="9" x2="92" y2="33"/>
+            <line x1="108" y1="21" x2="126" y2="21" marker-end="url(#arL)"/>
+            <rect x="128" y="9" width="42" height="24" rx="4"/><line x1="154" y1="9" x2="154" y2="33"/>
+            <g fill="currentColor" stroke="none" font-size="10" text-anchor="middle">
+              <text x="17" y="25">4</text><text x="79" y="25">8</text><text x="141" y="25">15</text><text x="162" y="24" font-size="9">∅</text>
+            </g>
+            <circle cx="38" cy="21" r="2" fill="currentColor"/><circle cx="100" cy="21" r="2" fill="currentColor"/>
+          </svg>`,
+
+          // 10. Big-O O(2^n) exponential curve
+          `<svg width="108" height="74" viewBox="0 0 108 74" fill="none" stroke="currentColor" stroke-width="1.7">
+            <polyline points="12,8 12,56 76,56" opacity=".6"/>
+            <path d="M14 54 Q46 52 68 10" stroke-width="2.2"/>
+            <text x="26" y="24" fill="currentColor" stroke="none" font-size="13" font-weight="800">O(2<tspan baseline-shift="super" font-size="9">n</tspan>)</text>
+          </svg>`,
+
+          // 11. Big-O O(n) linear curve
+          `<svg width="104" height="72" viewBox="0 0 104 72" fill="none" stroke="currentColor" stroke-width="1.7">
+            <polyline points="12,8 12,54 74,54" opacity=".6"/>
+            <line x1="14" y1="52" x2="68" y2="12" stroke-width="2.2"/>
+            <text x="18" y="24" fill="currentColor" stroke="none" font-size="13" font-weight="800">O(n)</text>
+          </svg>`,
+
+          // 12. Big-O O(log n) logarithmic curve
+          `<svg width="114" height="72" viewBox="0 0 114 72" fill="none" stroke="currentColor" stroke-width="1.7">
+            <polyline points="12,8 12,54 76,54" opacity=".6"/>
+            <path d="M14 52 Q24 22 72 18" stroke-width="2.2"/>
+            <text x="24" y="42" fill="currentColor" stroke="none" font-size="12" font-weight="800">O(log n)</text>
+          </svg>`,
+
+          // 13. Trie (prefix tree)
+          `<svg width="110" height="106" viewBox="0 0 110 106" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="55" y1="16" x2="30" y2="44"/><line x1="55" y1="16" x2="80" y2="44"/>
+            <line x1="30" y1="44" x2="30" y2="78"/><line x1="80" y1="44" x2="80" y2="78"/>
+            <circle cx="55" cy="14" r="7" fill="var(--bg)"/>
+            <circle cx="30" cy="44" r="9" fill="var(--bg)"/><circle cx="80" cy="44" r="9" fill="var(--bg)"/>
+            <circle cx="30" cy="78" r="9" fill="var(--bg)"/><circle cx="80" cy="78" r="9" fill="var(--bg)"/>
+            <g fill="currentColor" stroke="none" font-size="9" text-anchor="middle">
+              <text x="30" y="47">c</text><text x="80" y="47">d</text><text x="30" y="81">a</text><text x="80" y="81">p</text>
+            </g>
+          </svg>`,
+
+          // 14. Stack (LIFO container)
+          `<svg width="78" height="86" viewBox="0 0 78 86" fill="none" stroke="currentColor" stroke-width="1.7">
+            <polyline points="14,14 14,76 64,76 64,14"/>
+            <rect x="20" y="56" width="38" height="14" rx="2"/><rect x="20" y="38" width="38" height="14" rx="2"/><rect x="20" y="20" width="38" height="14" rx="2"/>
+          </svg>`,
+
+          // 15. 2D Matrix Grid
+          `<svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="8" y="8" width="60" height="60" rx="4"/>
+            <line x1="28" y1="8" x2="28" y2="68"/><line x1="48" y1="8" x2="48" y2="68"/>
+            <line x1="8" y1="28" x2="68" y2="28"/><line x1="8" y1="48" x2="68" y2="48"/>
+            <rect x="11" y="11" width="14" height="14" rx="2" fill="currentColor" opacity=".35"/>
+            <rect x="31" y="31" width="14" height="14" rx="2" fill="currentColor" opacity=".35"/>
+            <rect x="51" y="51" width="14" height="14" rx="2" fill="currentColor" opacity=".35"/>
+          </svg>`,
+
+          // 16. Doubly Curly-Brace & Heap Pyramid
+          `<svg width="116" height="90" viewBox="0 0 116 90" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="58" y1="18" x2="32" y2="48"/><line x1="58" y1="18" x2="84" y2="48"/>
+            <line x1="32" y1="48" x2="18" y2="76"/><line x1="32" y1="48" x2="46" y2="76"/>
+            <circle cx="58" cy="18" r="10" fill="var(--bg)"/><circle cx="32" cy="48" r="9" fill="var(--bg)"/><circle cx="84" cy="48" r="9" fill="var(--bg)"/>
+            <circle cx="18" cy="76" r="8" fill="var(--bg)"/><circle cx="46" cy="76" r="8" fill="var(--bg)"/>
+            <g fill="currentColor" stroke="none" font-size="8.5" text-anchor="middle">
+              <text x="58" y="21">99</text><text x="32" y="51">42</text><text x="84" y="51">71</text><text x="18" y="79">12</text><text x="46" y="79">25</text>
+            </g>
+          </svg>`
+        ];
+
+        const layer = $("#symbols-layer");
+        layer.innerHTML = shapes
+          .map((svg, i) => {
+            const row = Math.floor(i / 4);
+            const col = i % 4;
+            const top = Math.min(88, 5 + row * 23 + ((i * 5) % 7));
+            const left = Math.min(84, 3 + col * 24 + ((i * 9) % 8));
+            const dur = 15 + (i % 5) * 3.5;
+            const r0 = (i % 2 === 0 ? -1 : 1) * (2 + (i % 4));
+            const r1 = -r0;
+            return `<div class="sym-wrap" data-depth="${(i % 3) + 1}" style="top:${top}%;left:${left}%;"><span class="sym-inner" style="--dur:${dur}s;--r0:${r0}deg;--r1:${r1}deg;">${svg}</span></div>`;
+          })
+          .join("");
+
+        symItems = Array.from(layer.querySelectorAll(".sym-wrap")).map((el) => ({
+          el,
+          depth: Number(el.dataset.depth || 1),
+          px: 0,
+          py: 0,
+          sy: 0,
+        }));
+      }
+
+      function applyTheme(id) {
+        const valid = THEMES.some((t) => t.id === id) ? id : "dark";
+        localStorage.setItem("th", valid);
+        document.documentElement.dataset.theme = valid;
+        renderSwatches();
+      }
+
+      function renderSwatches() {
+        const cur = document.documentElement.dataset.theme || "dark";
+        $("#theme-swatches").innerHTML = THEMES.map(
+          (t) =>
+            `<button type="button" class="theme-pill ${t.id === cur ? "active" : ""}" data-theme-id="${t.id}" aria-pressed="${t.id === cur}" style="background:${t.pillBg};color:${t.pillText};border-color:${t.pillBorder};">${t.label}</button>`,
+        ).join("");
+      }
+
+      function renderHero() {
+        const now = new Date();
+        const localDayNum = Math.floor(
+          new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 864e5
+        );
+        const [q, author] = QUOTES[Math.abs(localDayNum) % QUOTES.length];
+        const dateLabel = now.toLocaleDateString(undefined, {
+          weekday: "long",
+          month: "short",
+          day: "numeric",
+        });
+        $("#hero-eyebrow").textContent = `Quote of the Day · ${dateLabel}`;
+        $("#hero-quote").textContent = `“${q}”`;
+        $("#hero-author").textContent = author ? `— ${author}` : "";
+      }
+
+      function localKey(code) {
+        return `dsa_S_${sanitizeProfile(code) || "default"}`;
+      }
+
+      function updateSyncBadge(online) {
+        const el = $("#sync-status");
+        el.textContent = online ? "Synced" : "Local";
+        el.classList.toggle("online", online);
+      }
+
+      function getHeaders() {
+        return { "x-code": profileCode };
+      }
+
+      async function loadProfileData() {
+        const fallbackRaw = localStorage.getItem(localKey(profileCode));
+        const defaultState = { st: {}, cu: [], start: Date.now() };
+        let localState = defaultState;
+        if (fallbackRaw) {
+          try {
+            const parsed = JSON.parse(fallbackRaw);
+            if (parsed && parsed.st) localState = parsed;
+          } catch {}
+        }
+
+        try {
+          const r = await fetch("/api", { headers: getHeaders() });
+          if (!r.ok) throw new Error("api error");
+          const d = await r.json();
+          if (d && d.st) {
+            S = d;
+            if (!Array.isArray(S.cu)) S.cu = [];
+            localStorage.setItem(localKey(profileCode), JSON.stringify(S));
+          } else {
+            S = localState;
+            localStorage.setItem(localKey(profileCode), JSON.stringify(S));
+            await fetch("/api", {
+              method: "POST",
+              headers: getHeaders(),
+              body: JSON.stringify(S),
+            }).catch(() => {});
+          }
+          updateSyncBadge(true);
+        } catch {
+          S = localState;
+          updateSyncBadge(false);
+        }
+
+        $("#profile-label").textContent = sanitizeProfile(profileCode) || "—";
+        renderAll(true);
+      }
+
+      function save() {
+        localStorage.setItem(localKey(profileCode), JSON.stringify(S));
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(async () => {
+          if (!profileCode) return;
+          try {
+            const r = await fetch("/api", {
+              method: "POST",
+              headers: getHeaders(),
+              body: JSON.stringify(S),
+            });
+            updateSyncBadge(r.ok);
+          } catch {
+            updateSyncBadge(false);
+          }
+        }, 600);
+      }
+
+      const allProblems = () => [...ALL, ...(S.cu || [])];
+      const getEntry = (id) => S.st[id] || {};
+      const isDone = (id) => getEntry(id).s === "done";
+
+      function findProblem(id) {
+        return ALL.find((p) => String(p[0]) === String(id)) || (S.cu || []).find((p) => String(p[0]) === String(id));
+      }
+
+      function findProblemLocation(id) {
+        for (const g of DATA) {
+          if (g[2].some((p) => String(p[0]) === String(id))) {
+            return { topic: g[0], pattern: g[1], patternKey: `${g[0]}::${g[1]}`, isVariant: String(g[2][0][0]) !== String(id) };
+          }
+        }
+        if ((S.cu || []).some((p) => String(p[0]) === String(id))) {
+          return { topic: "★ Mine", pattern: "Custom", patternKey: null, isVariant: false };
+        }
+        return null;
+      }
+
+      function computeMetrics() {
+        const all = allProblems();
+        const total = all.length;
+        let done = 0;
+        let rating = 0;
+        let stuckCount = 0;
+        let laterCount = 0;
+        const diffTotals = { E: 0, M: 0, H: 0 };
+        const diffDone = { E: 0, M: 0, H: 0 };
+        const dayCounts = {};
+
+        for (const p of all) {
+          const d = p[2] || "M";
+          if (diffTotals[d] !== undefined) diffTotals[d]++;
+          const st = S.st[p[0]];
+          if (st) {
+            if (st.s === "stuck") stuckCount++;
+            else if (st.s === "later") laterCount++;
+            if (st.s === "done") {
+              done++;
+              rating += PTS[d] || 1;
+              if (diffDone[d] !== undefined) diffDone[d]++;
+              if (st.d) {
+                const dk = dayKey(st.d);
+                dayCounts[dk] = (dayCounts[dk] || 0) + 1;
+              }
+            }
+          }
+        }
+
+        const todayKey = dayKey(Date.now());
+        const today = dayCounts[todayKey] || 0;
+
+        let currentStreak = 0;
+        const cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
+        if (!dayCounts[dayKey(cursor.getTime())]) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        while (dayCounts[dayKey(cursor.getTime())]) {
+          currentStreak++;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+
+        const sortedDays = Object.keys(dayCounts)
+          .sort()
+          .map((k) => {
+            const [y, m, d] = k.split("-").map(Number);
+            return new Date(y, m - 1, d).getTime();
+          });
+
+        let bestStreak = 0;
+        let run = 0;
+        for (let i = 0; i < sortedDays.length; i++) {
+          if (i === 0) run = 1;
+          else {
+            const diffDays = Math.round((sortedDays[i] - sortedDays[i - 1]) / 864e5);
+            run = diffDays === 1 ? run + 1 : 1;
+          }
+          if (run > bestStreak) bestStreak = run;
+        }
+        bestStreak = Math.max(bestStreak, currentStreak);
+
+        let rankIdx = 0;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (rating >= RANKS[i].min) rankIdx = i;
+        }
+        const rank = RANKS[rankIdx];
+        const nextRank = RANKS[rankIdx + 1] || null;
+
+        return {
+          total,
+          done,
+          today,
+          stuckCount,
+          laterCount,
+          currentStreak,
+          bestStreak,
+          rating,
+          rank,
+          nextRank,
+          diffTotals,
+          diffDone,
+          dayCounts,
+        };
+      }
+
+      function animateCounter(el, from, to, suffix = "") {
+        if (!el) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || from === to) {
+          el.textContent = `${to}${suffix}`;
+          return;
+        }
+        const start = performance.now();
+        const dur = 650;
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(from + (to - from) * eased);
+          el.textContent = `${val}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function renderStats(animate = false) {
+        const m = computeMetrics();
+        const pct = m.total ? Math.round((m.done * 100) / m.total) : 0;
+        const nextRankHint = m.nextRank
+          ? `${m.nextRank.min - m.rating} pts to ${m.nextRank.name}`
+          : "Top rank reached";
+
+        const revTotal = m.stuckCount + m.laterCount;
+        const jumpLbl = revTotal
+          ? `Review ${m.stuckCount} Stuck · ${m.laterCount} Later ↓`
+          : "Revisit Queue ↓";
+        $("#revisit-jump-btn").textContent = jumpLbl;
+        $("#hero-revisit-btn").textContent = revTotal
+          ? `Stuck & Later (${revTotal})`
+          : "Stuck & Later";
+
+        $("#stats-grid").innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">Problems Solved</div>
+            <div class="stat-val"><span class="accent" id="cnt-done">${animate ? prevStatNums.done : m.done}</span> / ${m.total}</div>
+            <div class="stat-meta"><span>${pct}% complete</span><span>E+M+H</span></div>
+            <div class="bar"><i style="width:${m.total ? (m.done * 100) / m.total : 0}%"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Current Streak</div>
+            <div class="stat-val"><span class="accent" id="cnt-streak">${animate ? prevStatNums.streak : m.currentStreak}</span> day${m.currentStreak === 1 ? "" : "s"}</div>
+            <div class="stat-meta"><span>Best streak: <strong>${m.bestStreak}</strong> day${m.bestStreak === 1 ? "" : "s"}</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Solved Today</div>
+            <div class="stat-val"><span class="accent" id="cnt-today">${animate ? prevStatNums.today : m.today}</span></div>
+            <div class="stat-meta"><span>${m.today > 0 ? "Momentum active today" : "Solve 1 to keep rolling"}</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Solver Rating</div>
+            <div class="stat-val"><span class="accent" id="cnt-rating">${animate ? prevStatNums.rating : m.rating}</span> pts</div>
+            <div class="stat-meta">
+              <span class="rank-pill">${esc(m.rank.name)}</span>
+              <span>${esc(nextRankHint)}</span>
+            </div>
+          </div>
+        `;
+
+        if (animate && statsRevealed) {
+          animateCounter($("#cnt-done"), prevStatNums.done, m.done);
+          animateCounter($("#cnt-streak"), prevStatNums.streak, m.currentStreak);
+          animateCounter($("#cnt-today"), prevStatNums.today, m.today);
+          animateCounter($("#cnt-rating"), prevStatNums.rating, m.rating);
+          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, rating: m.rating };
+        } else if (!animate) {
+          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, rating: m.rating };
+        }
+      }
+
+      function renderTopics() {
+        const topicMap = new Map();
+        for (const g of DATA) {
+          if (!topicMap.has(g[0])) topicMap.set(g[0], { patterns: 0, items: [] });
+          const entry = topicMap.get(g[0]);
+          entry.patterns++;
+          entry.items.push(...g[2]);
+        }
+        topicMap.set("★ Mine", { patterns: 0, items: S.cu || [] });
+
+        const html = [];
+        for (const [name, info] of topicMap.entries()) {
+          const tot = info.items.length;
+          const solved = info.items.filter((p) => isDone(p[0])).length;
+          const pct = tot ? Math.round((solved * 100) / tot) : 0;
+          const active = name === topic;
+          html.push(`
+            <button type="button" class="topic-card ${active ? "active" : ""}" data-action="select-topic" data-topic="${esc(name)}">
+              <div class="topic-top">
+                <span class="topic-title-group">
+                  <span class="topic-icon">${topicIcon(name)}</span>
+                  <span class="topic-name">${esc(name)}</span>
+                </span>
+                <span class="topic-pct">${pct}%</span>
+              </div>
+              <div class="topic-counts">${solved}/${tot} solved${info.patterns ? ` · ${info.patterns} pattern${info.patterns === 1 ? "" : "s"}` : ""}</div>
+              <div class="bar"><i style="width:${tot ? (solved * 100) / tot : 0}%"></i></div>
+            </button>
+          `);
+        }
+        $("#topics-grid").innerHTML = html.join("");
+      }
+
+      function getPOTD() {
+        const unsolved = allProblems().filter((p) => !isDone(p[0]));
+        if (!unsolved.length) return null;
+        const k = dayKey(Date.now());
+        let hash = 2166136261;
+        for (let i = 0; i < k.length; i++) {
+          hash ^= k.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const idx = Math.abs(hash) % unsolved.length;
+        return unsolved[idx];
+      }
+
+      function renderPOTD() {
+        const p = getPOTD();
+        if (!p) {
+          $("#potd-wrap").innerHTML = `
+            <div class="potd-card">
+              <div class="potd-badge">All Clear</div>
+              <h3 class="potd-title">Every problem in your set is solved!</h3>
+              <p class="sec-sub">Add your own custom challenges in ★ Mine to keep pushing.</p>
+            </div>`;
+          return;
+        }
+
+        const loc = findProblemLocation(p[0]);
+        const entry = getEntry(p[0]);
+        const isLater = entry.s === "later";
+        const numPart = String(p[0]).startsWith("c") ? "" : `<span class="p-num">#${esc(p[0])}</span>`;
+        const href = p[4] ? lk(p) : null;
+
+        $("#potd-wrap").innerHTML = `
+          <div class="potd-card">
+            <div class="potd-wrap">
+              <div>
+                <div class="potd-badge">Daily Challenge · ${esc(dayKey(Date.now()))}</div>
+                <h3 class="potd-title">
+                  ${lg(p)}
+                  <span>${numPart}${esc(p[1])} ${p[3] ? "🔒" : ""}</span>
+                  <span class="diff-pill ${esc(p[2])}">${DIFF_NAMES[p[2]] || esc(p[2])}</span>
+                </h3>
+                <div class="potd-tags">
+                  ${loc ? `<span class="tag-chip">${esc(loc.topic)}</span>` : ""}
+                  ${isLater ? `<span class="tag-chip" style="color:var(--med);border-color:var(--later-border);">Queued for Later</span>` : ""}
+                </div>
+              </div>
+              <div class="potd-actions">
+                ${
+                  href
+                    ? `<a class="btn btn-primary" href="${href}" target="_blank" rel="noopener noreferrer">Solve ↗</a>`
+                    : `<button type="button" class="btn btn-primary" data-action="jump-problem" data-id="${esc(p[0])}">Solve</button>`
+                }
+                <button type="button" class="btn" data-action="potd-done" data-id="${esc(p[0])}">Mark Done ✓</button>
+                <button type="button" class="btn" data-action="potd-later" data-id="${esc(p[0])}">${isLater ? "In Later ✓" : "Later"}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const ICONS = {
+        todo: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/></svg>`,
+        done: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        later: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+        stuck: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></svg>`,
+        note: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      };
+
+      function renderRow(p, isAnchor = false) {
+        const id = String(p[0]);
+        const x = getEntry(id);
+        const st = x.s || "";
+        const noteText = (x.n || "").trim();
+        const hasNote = noteText.length > 0;
+        const isNoteOpen = openNoteId === id;
+        const isStuckOpen = stuckInputId === id;
+        const isCustom = id.startsWith("c");
+        const numHtml = isCustom ? "" : `<span class="p-num">${esc(id)}.</span>`;
+        const titleContent = p[4]
+          ? `<a class="p-title-link" href="${lk(p)}" target="_blank" rel="noopener noreferrer">${numHtml}${esc(p[1])}</a>`
+          : `<span class="p-title-text">${numHtml}${esc(p[1])}</span>`;
+
+        const statusCls = st ? `status-${st}` : "";
+        const rowCls = `p-row diff-${esc(p[2])} ${isAnchor ? "is-anchor" : ""} ${statusCls}`;
+
+        return `
+          <div class="${rowCls}" data-row-id="${esc(id)}">
+            <div class="p-main">
+              ${lg(p)}
+              <div class="p-info">
+                <div class="p-title-wrap">
+                  ${st === "done" ? `<span class="p-done-check" aria-hidden="true">${ICONS.done}</span>` : ""}
+                  ${isAnchor ? `<span class="anchor-badge">Anchor</span>` : ""}
+                  ${titleContent}
+                  ${p[3] ? `<span title="Premium problem" aria-label="Premium problem">🔒</span>` : ""}
+                </div>
+                ${
+                  st === "stuck" && hasNote && !isStuckOpen
+                    ? `<button type="button" class="stuck-reason" data-action="edit-stuck" data-id="${esc(id)}" title="Click to edit reason">Stuck: ${esc(noteText)}</button>`
+                    : ""
+                }
+              </div>
+
+              <div class="p-controls">
+                <span class="diff-pill ${esc(p[2])}">${DIFF_NAMES[p[2]] || esc(p[2])}</span>
+
+                <div class="status-icons" role="group" aria-label="Problem status">
+                  <button type="button" class="s-icon-btn ${st === "" ? "active-todo" : ""}" data-action="set-status" data-id="${esc(id)}" data-status="" title="Todo" aria-label="Mark as Todo" aria-pressed="${st === ""}">
+                    ${ICONS.todo}
+                  </button>
+                  <button type="button" class="s-icon-btn ${st === "done" ? "active-done" : ""}" data-action="set-status" data-id="${esc(id)}" data-status="done" title="Done" aria-label="Mark as Done" aria-pressed="${st === "done"}">
+                    ${ICONS.done}
+                  </button>
+                  <button type="button" class="s-icon-btn ${st === "later" ? "active-later" : ""}" data-action="set-status" data-id="${esc(id)}" data-status="later" title="Later" aria-label="Save for Later" aria-pressed="${st === "later"}">
+                    ${ICONS.later}
+                  </button>
+                  <button type="button" class="s-icon-btn ${st === "stuck" ? "active-stuck" : ""}" data-action="set-status" data-id="${esc(id)}" data-status="stuck" title="Stuck" aria-label="Mark as Stuck" aria-pressed="${st === "stuck"}">
+                    ${ICONS.stuck}
+                  </button>
+                </div>
+
+                <button type="button" class="note-btn ${isNoteOpen ? "open" : ""}" data-action="toggle-note" data-id="${esc(id)}" title="${hasNote ? "Edit note" : "Add note"}" aria-label="${hasNote ? "Edit note" : "Add note"}" aria-expanded="${isNoteOpen}">
+                  ${ICONS.note}
+                  ${hasNote ? `<span class="note-dot" aria-hidden="true"></span>` : ""}
+                </button>
+              </div>
+            </div>
+
+            ${
+              isStuckOpen
+                ? `<div class="inline-drawer">
+                     <input type="text" class="stuck-input" data-stuck-input="${esc(id)}" value="${esc(x.n || "")}" placeholder="Why are you stuck?" aria-label="Why are you stuck?" />
+                   </div>`
+                : ""
+            }
+
+            ${
+              isNoteOpen
+                ? `<div class="inline-drawer">
+                     <textarea class="note-textarea" data-note-input="${esc(id)}" placeholder="Write a quick note, approach, or edge case..." aria-label="Problem note">${esc(x.n || "")}</textarea>
+                   </div>`
+                : ""
+            }
+          </div>
+        `;
+      }
+
+      function matchesFilters(p) {
+        const st = getEntry(p[0]).s || "";
+        if (filters.hideDone && st === "done") return false;
+        if (filters.status !== "all") {
+          if (filters.status === "todo" && st !== "") return false;
+          if (filters.status !== "todo" && st !== filters.status) return false;
+        }
+        if (filters.diff !== "all" && p[2] !== filters.diff) return false;
+        if (filters.plat !== "all" && (p[4] || "") !== filters.plat) return false;
+        if (filters.q.trim()) {
+          const q = filters.q.trim().toLowerCase();
+          const hay = `${p[0]} ${p[1]}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function hasActiveFilters() {
+        return (
+          filters.status !== "all" ||
+          filters.diff !== "all" ||
+          filters.plat !== "all" ||
+          filters.q.trim() !== "" ||
+          filters.hideDone
+        );
+      }
+
+      function renderTopicDetail() {
+        const container = $("#topic-detail");
+        const isMine = topic === "★ Mine";
+        const topicItems = isMine
+          ? S.cu || []
+          : DATA.filter((g) => g[0] === topic).flatMap((g) => g[2]);
+        const topicDone = topicItems.filter((p) => isDone(p[0])).length;
+        const filtering = hasActiveFilters();
+
+        const filterBarHtml = `
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title" style="display:flex;align-items:center;gap:10px;">
+                <span class="topic-icon">${topicIcon(topic)}</span>
+                <span>${esc(topic)}</span>
+              </h2>
+              <p class="sec-sub">${topicDone}/${topicItems.length} solved in this topic</p>
+            </div>
+            <div class="pattern-prog">
+              <div class="bar"><i style="width:${topicItems.length ? (topicDone * 100) / topicItems.length : 0}%"></i></div>
+              <small style="color:var(--m);font-weight:700;">${topicItems.length ? Math.round((topicDone * 100) / topicItems.length) : 0}%</small>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-row">
+              <div class="seg-group" role="group" aria-label="Filter by status">
+                ${[
+                  ["all", "All"],
+                  ["todo", "Todo"],
+                  ["done", "Done"],
+                  ["later", "Later"],
+                  ["stuck", "Stuck"],
+                ]
+                  .map(
+                    ([v, lbl]) =>
+                      `<button type="button" class="seg-btn ${filters.status === v ? "active" : ""}" data-action="filter-status" data-val="${v}">${lbl}</button>`,
+                  )
+                  .join("")}
+              </div>
+
+              <div class="seg-group" role="group" aria-label="Filter by difficulty">
+                ${[
+                  ["all", "All Diff"],
+                  ["E", "Easy"],
+                  ["M", "Medium"],
+                  ["H", "Hard"],
+                ]
+                  .map(
+                    ([v, lbl]) =>
+                      `<button type="button" class="seg-btn ${filters.diff === v ? "active" : ""}" data-action="filter-diff" data-val="${v}">${lbl}</button>`,
+                  )
+                  .join("")}
+              </div>
+
+              ${
+                !isMine
+                  ? `<div class="seg-group" role="group" aria-label="Filter by platform">
+                      ${[
+                        ["all", "All Platforms"],
+                        ["L", "Core Set"],
+                        ["G", "GFG"],
+                        ["C", "Codeforces"],
+                        ["S", "CSES"],
+                      ]
+                        .map(
+                          ([v, lbl]) =>
+                            `<button type="button" class="seg-btn ${filters.plat === v ? "active" : ""}" data-action="filter-plat" data-val="${v}">${lbl}</button>`,
+                        )
+                        .join("")}
+                    </div>`
+                  : ""
+              }
+            </div>
+
+            <div class="filter-row">
+              <input type="search" id="problem-search" class="search-input" value="${esc(filters.q)}" placeholder="Search problem # or title..." aria-label="Search problems" />
+              <button type="button" class="toggle-btn ${filters.hideDone ? "active" : ""}" data-action="toggle-hide-done" aria-pressed="${filters.hideDone}">
+                ${filters.hideDone ? "Hiding Done ✓" : "Hide Done"}
+              </button>
+              ${
+                filtering
+                  ? `<button type="button" class="btn btn-sm" data-action="reset-filters">Reset</button>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+
+        let bodyHtml = "";
+        if (isMine) {
+          const filteredMine = (S.cu || []).filter(matchesFilters);
+          bodyHtml = `
+            <div class="pattern-card">
+              <div class="pattern-head">
+                <h3 class="pattern-title">Add My Own Problem</h3>
+              </div>
+              <form id="custom-problem-form" class="custom-form">
+                <input id="cn" class="text-input" type="text" placeholder="Problem number and name" aria-label="Custom problem name" />
+                <div class="seg-group" role="group" aria-label="Custom problem difficulty">
+                  ${["E", "M", "H"]
+                    .map(
+                      (d) =>
+                        `<button type="button" class="seg-btn ${customDiff === d ? "active" : ""}" data-action="custom-diff" data-val="${d}">${DIFF_NAMES[d]}</button>`,
+                    )
+                    .join("")}
+                </div>
+                <button type="submit" class="btn btn-primary">Add Problem</button>
+              </form>
+              ${
+                filteredMine.length
+                  ? filteredMine.map((p) => renderRow(p, false)).join("")
+                  : `<p class="sec-sub">${(S.cu || []).length ? "No custom problems match the current filters." : "No custom problems added yet."}</p>`
+              }
+            </div>
+          `;
+        } else {
+          const groups = DATA.filter((g) => g[0] === topic);
+          const cards = [];
+
+          for (const g of groups) {
+            const pKey = `${g[0]}::${g[1]}`;
+            const [anchor, ...variants] = g[2];
+            const patDone = g[2].filter((p) => isDone(p[0])).length;
+            const anchorMatches = matchesFilters(anchor);
+            const matchingVariants = variants.filter(matchesFilters);
+
+            if (filtering && !anchorMatches && !matchingVariants.length) continue;
+
+            const showVariants = filtering
+              ? matchingVariants.length > 0
+              : expandedPatterns.has(pKey);
+            const variantsToShow = filtering ? matchingVariants : variants;
+            const varDone = variants.filter((p) => isDone(p[0])).length;
+
+            cards.push(`
+              <article class="pattern-card">
+                <div class="pattern-head">
+                  <h3 class="pattern-title">${esc(g[1])}</h3>
+                  <div class="pattern-prog">
+                    <div class="bar"><i style="width:${g[2].length ? (patDone * 100) / g[2].length : 0}%"></i></div>
+                    <small style="color:var(--m);font-weight:700;">${patDone}/${g[2].length}</small>
+                  </div>
+                </div>
+
+                ${!filtering || anchorMatches ? renderRow(anchor, true) : ""}
+
+                ${
+                  variants.length
+                    ? `<div class="variants-footer">
+                         <button type="button" class="btn btn-sm" data-action="toggle-variants" data-key="${esc(pKey)}" aria-expanded="${showVariants}">
+                           ${showVariants ? `Hide ${variants.length} variant${variants.length === 1 ? "" : "s"}` : `Show ${variants.length} variant${variants.length === 1 ? "" : "s"}`}
+                         </button>
+                         <span style="font-size:12px;color:var(--m);">${varDone}/${variants.length} variants solved</span>
+                       </div>`
+                    : `<div class="variants-footer">
+                         <span class="standalone-pill">Standalone problem</span>
+                       </div>`
+                }
+
+                ${
+                  variants.length && showVariants
+                    ? `<div class="variants-panel">
+                         <div class="variants-head">
+                           <h4 class="variants-title">Variants (${variantsToShow.length})</h4>
+                           <div class="pattern-prog">
+                             <div class="bar"><i style="width:${variants.length ? (varDone * 100) / variants.length : 0}%"></i></div>
+                             <small style="color:var(--m);font-weight:700;">${varDone}/${variants.length}</small>
+                           </div>
+                         </div>
+                         ${variantsToShow.map((v) => renderRow(v, false)).join("")}
+                       </div>`
+                    : ""
+                }
+              </article>
+            `);
+          }
+
+          bodyHtml = cards.length
+            ? cards.join("")
+            : `<div class="pattern-card"><p class="sec-sub" style="margin:0;">No problems match your current filters in ${esc(topic)}.</p></div>`;
+        }
+
+        container.innerHTML = filterBarHtml + bodyHtml;
+        focusActiveInlineInput();
+      }
+
+      function focusActiveInlineInput() {
+        if (stuckInputId) {
+          const inp = document.querySelector(`[data-stuck-input="${CSS.escape(stuckInputId)}"]`);
+          if (inp) {
+            inp.focus();
+            const len = inp.value.length;
+            inp.setSelectionRange(len, len);
+          }
+        } else if (openNoteId) {
+          const ta = document.querySelector(`[data-note-input="${CSS.escape(openNoteId)}"]`);
+          if (ta) {
+            ta.focus();
+            const len = ta.value.length;
+            ta.setSelectionRange(len, len);
+          }
+        }
+      }
+
+      function renderRevisitSection() {
+        const all = allProblems();
+        const stuckList = all.filter((p) => getEntry(p[0]).s === "stuck");
+        const laterList = all.filter((p) => getEntry(p[0]).s === "later");
+
+        const renderRevisitCards = (list, kind) => {
+          if (!list.length) {
+            return `<p class="sec-sub" style="margin:0;">No problems currently marked as ${kind === "stuck" ? "Stuck" : "Solve Later"}.</p>`;
+          }
+          return `<div class="revisit-stack">
+            ${list
+              .map((p) => {
+                const id = String(p[0]);
+                const e = getEntry(id);
+                const loc = findProblemLocation(id);
+                const numPart = id.startsWith("c") ? "" : `<span class="p-num">#${esc(id)}</span>`;
+                const titleLink = p[4]
+                  ? `<a class="p-title-link" href="${lk(p)}" target="_blank" rel="noopener noreferrer">${numPart}${esc(p[1])}</a>`
+                  : `<span>${numPart}${esc(p[1])}</span>`;
+                return `
+                  <div class="revisit-card ${kind}">
+                    ${lg(p)}
+                    <div class="revisit-info">
+                      <div class="revisit-title">
+                        ${titleLink}
+                        <span class="diff-pill ${esc(p[2])}">${DIFF_NAMES[p[2]] || esc(p[2])}</span>
+                      </div>
+                      <div class="revisit-meta">${loc ? `${esc(loc.topic)} · ${esc(loc.pattern)}` : ""}</div>
+                      ${kind === "stuck" && e.n ? `<div class="revisit-reason">Reason: ${esc(e.n)}</div>` : ""}
+                      ${kind === "later" && e.n ? `<div class="revisit-meta">Note: ${esc(e.n)}</div>` : ""}
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm" data-action="set-status" data-id="${esc(id)}" data-status="done" title="Mark Done">Done ✓</button>
+                      <button type="button" class="btn btn-sm" data-action="jump-problem" data-id="${esc(id)}">Open</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>`;
+        };
+
+        $("#revisit-wrap").innerHTML = `
+          <div class="revisit-columns">
+            <div class="revisit-panel stuck-panel">
+              <h3>
+                <span style="color:var(--hard);display:inline-flex;align-items:center;gap:8px;">${ICONS.stuck} Stuck Problems</span>
+                <span class="rank-pill">${stuckList.length}</span>
+              </h3>
+              ${renderRevisitCards(stuckList, "stuck")}
+            </div>
+            <div class="revisit-panel later-panel">
+              <h3>
+                <span style="color:var(--med);display:inline-flex;align-items:center;gap:8px;">${ICONS.later} Solve Later</span>
+                <span class="rank-pill">${laterList.length}</span>
+              </h3>
+              ${renderRevisitCards(laterList, "later")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderExtras() {
+        const m = computeMetrics();
+        const all = allProblems();
+
+        const diffHtml = ["E", "M", "H"]
+          .map((d) => {
+            const tot = m.diffTotals[d] || 0;
+            const dn = m.diffDone[d] || 0;
+            const pct = tot ? Math.round((dn * 100) / tot) : 0;
+            const color = d === "E" ? "var(--easy)" : d === "M" ? "var(--med)" : "var(--hard)";
+            return `
+              <div class="diff-breakdown-row">
+                <div class="diff-bd-top">
+                  <span style="color:${color}">${DIFF_NAMES[d]}</span>
+                  <span>${dn} / ${tot} (${pct}%)</span>
+                </div>
+                <div class="bar"><i style="width:${tot ? (dn * 100) / tot : 0}%;background:${color};"></i></div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const cells = [];
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const dk = dayKey(d.getTime());
+          const cnt = m.dayCounts[dk] || 0;
+          const lvl = cnt === 0 ? "" : cnt === 1 ? "hm-1" : cnt <= 3 ? "hm-2" : "hm-3";
+          const lbl = d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+          cells.push(`<div class="hm-cell ${lvl}" title="${lbl}: ${cnt} solved">${cnt || ""}</div>`);
+        }
+
+        const badgesHtml = MILESTONES.map((ms) => {
+          const unlocked = m.done >= ms;
+          return `
+            <div class="badge-item ${unlocked ? "unlocked" : ""}">
+              <div class="badge-num">${ms}</div>
+              <div class="badge-lbl">${unlocked ? "Unlocked ✓" : `${ms - m.done} to go`}</div>
+            </div>
+          `;
+        }).join("");
+
+        let continueHtml = `<p class="sec-sub" style="margin:0;">Solve your first problem to start tracking your trail.</p>`;
+        if (S.last) {
+          const lastProb = all.find((p) => p[1] === S.last);
+          const loc = lastProb ? findProblemLocation(lastProb[0]) : null;
+          continueHtml = `
+            <p style="margin:0 0 10px;font-size:14px;">Last solved: <strong>${esc(S.last)}</strong></p>
+            ${loc ? `<p class="sec-sub" style="margin:0 0 14px;">Topic: ${esc(loc.topic)}</p>` : ""}
+            ${
+              lastProb
+                ? `<button type="button" class="btn btn-primary btn-sm" data-action="jump-problem" data-id="${esc(lastProb[0])}">Continue in ${esc(loc ? loc.topic : topic)}</button>`
+                : ""
+            }
+          `;
+        }
+
+        $("#extras-grid").innerHTML = `
+          <div class="extra-card">
+            <h3>Difficulty Breakdown</h3>
+            ${diffHtml}
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+              <h3 style="margin-bottom:8px;">Continue Where You Left Off</h3>
+              ${continueHtml}
+            </div>
+          </div>
+          <div class="extra-card">
+            <h3>30-Day Activity Heatmap</h3>
+            <div class="heatmap">${cells.join("")}</div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+              <h3 style="margin-bottom:12px;">Milestone Badges</h3>
+              <div class="badges-grid">${badgesHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAll(animateStats = false) {
+        renderStats(animateStats);
+        renderTopics();
+        renderPOTD();
+        renderTopicDetail();
+        renderRevisitSection();
+        renderExtras();
+      }
+
+      function setStatus(id, nextStatus) {
+        const x = (S.st[id] = S.st[id] || {});
+        const cur = x.s || "";
+        const target = cur === nextStatus && nextStatus !== "" ? "" : nextStatus;
+        x.s = target;
+        if (target === "done") {
+          x.d = Date.now();
+          const p = findProblem(id);
+          if (p) S.last = p[1];
+        } else {
+          delete x.d;
+        }
+
+        if (target === "stuck") {
+          stuckInputId = id;
+          openNoteId = null;
+        } else if (stuckInputId === id) {
+          stuckInputId = null;
+        }
+
+        save();
+        renderAll(true);
+      }
+
+      function saveNote(id, value) {
+        const x = (S.st[id] = S.st[id] || {});
+        x.n = value.trim();
+        save();
+      }
+
+      function exportJSON() {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }));
+        a.download = `dsa-solver-${sanitizeProfile(profileCode) || "backup"}.json`;
+        a.click();
+        showToast("JSON backup exported");
+      }
+
+      const u8 = (b) =>
+        Uint8Array.from(
+          atob((b + "=".repeat((4 - (b.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/")),
+          (c) => c.charCodeAt(0),
+        );
+
+      async function enablePush() {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+          return showToast("Push notifications are not supported in this browser");
+        }
+        try {
+          await navigator.serviceWorker.register("/sw.js");
+          const perm = await Notification.requestPermission();
+          if (perm !== "granted") return showToast("Notification permission not granted");
+          const reg = await navigator.serviceWorker.ready;
+          const sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: u8(VAPID),
+          });
+          const res = await fetch("/api?k=subs", {
+            method: "POST",
+            headers: getHeaders(),
+            body: JSON.stringify(sub),
+          });
+          if (!res.ok) throw new Error();
+          showToast("Notifications enabled for this profile");
+        } catch {
+          showToast("Could not register notifications right now");
+        }
+      }
+
+      function openGate(allowCancel = false) {
+        const gate = $("#profile-gate");
+        const input = $("#gate-input");
+        const cancelBtn = $("#gate-cancel");
+        $("#gate-error").textContent = "";
+        input.value = profileCode;
+        cancelBtn.classList.toggle("hidden", !allowCancel);
+        gate.classList.remove("hidden");
+        setTimeout(() => input.focus(), 30);
+      }
+
+      function closeGate() {
+        $("#profile-gate").classList.add("hidden");
+      }
+
+      document.addEventListener("click", (e) => {
+        const swatch = e.target.closest("[data-theme-id]");
+        if (swatch) {
+          applyTheme(swatch.dataset.themeId);
+          return;
+        }
+
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === "select-topic") {
+          topic = btn.dataset.topic;
+          openNoteId = null;
+          stuckInputId = null;
+          renderTopics();
+          renderTopicDetail();
+          $("#topic-detail-sec").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        if (action === "set-status") {
+          setStatus(btn.dataset.id, btn.dataset.status);
+          return;
+        }
+
+        if (action === "edit-stuck") {
+          stuckInputId = btn.dataset.id;
+          openNoteId = null;
+          renderTopicDetail();
+          return;
+        }
+
+        if (action === "toggle-note") {
+          const id = btn.dataset.id;
+          if (openNoteId === id) {
+            const ta = document.querySelector(`[data-note-input="${CSS.escape(id)}"]`);
+            if (ta) saveNote(id, ta.value);
+            openNoteId = null;
+          } else {
+            openNoteId = id;
+            stuckInputId = null;
+          }
+          renderTopicDetail();
+          renderRevisitSection();
+          return;
+        }
+
+        if (action === "toggle-variants") {
+          const key = btn.dataset.key;
+          if (expandedPatterns.has(key)) expandedPatterns.delete(key);
+          else expandedPatterns.add(key);
+          renderTopicDetail();
+          return;
+        }
+
+        if (action === "filter-status") {
+          filters.status = btn.dataset.val;
+          renderTopicDetail();
+          return;
+        }
+        if (action === "filter-diff") {
+          filters.diff = btn.dataset.val;
+          renderTopicDetail();
+          return;
+        }
+        if (action === "filter-plat") {
+          filters.plat = btn.dataset.val;
+          renderTopicDetail();
+          return;
+        }
+        if (action === "toggle-hide-done") {
+          filters.hideDone = !filters.hideDone;
+          renderTopicDetail();
+          return;
+        }
+        if (action === "reset-filters") {
+          filters = { status: "all", diff: "all", plat: "all", q: "", hideDone: false };
+          renderTopicDetail();
+          return;
+        }
+        if (action === "custom-diff") {
+          customDiff = btn.dataset.val;
+          renderTopicDetail();
+          return;
+        }
+        if (action === "potd-done") {
+          setStatus(btn.dataset.id, "done");
+          showToast("Challenge marked done!");
+          return;
+        }
+        if (action === "potd-later") {
+          setStatus(btn.dataset.id, "later");
+          showToast("Saved for later");
+          return;
+        }
+        if (action === "jump-problem") {
+          const id = btn.dataset.id;
+          const loc = findProblemLocation(id);
+          if (loc) {
+            topic = loc.topic;
+            if (loc.patternKey && loc.isVariant) expandedPatterns.add(loc.patternKey);
+            filters = { status: "all", diff: "all", plat: "all", q: "", hideDone: false };
+            renderTopics();
+            renderTopicDetail();
+            const rowEl = document.querySelector(`[data-row-id="${CSS.escape(String(id))}"]`);
+            if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "problem-search") {
+          filters.q = e.target.value;
+          const pos = e.target.selectionStart;
+          renderTopicDetail();
+          const inp = $("#problem-search");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(pos, pos);
+          }
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.matches("[data-stuck-input]") && e.key === "Enter") {
+          e.preventDefault();
+          e.target.blur();
+        }
+      });
+
+      document.addEventListener(
+        "blur",
+        (e) => {
+          if (e.target.matches("[data-stuck-input]")) {
+            const id = e.target.dataset.stuckInput;
+            saveNote(id, e.target.value);
+            if (stuckInputId === id) {
+              stuckInputId = null;
+              renderTopicDetail();
+              renderRevisitSection();
+            }
+          } else if (e.target.matches("[data-note-input]")) {
+            const id = e.target.dataset.noteInput;
+            saveNote(id, e.target.value);
+            setTimeout(() => {
+              if (openNoteId === id) {
+                openNoteId = null;
+                renderTopicDetail();
+                renderRevisitSection();
+              }
+            }, 120);
+          }
+        },
+        true,
+      );
+
+      document.addEventListener("submit", (e) => {
+        if (e.target.id === "custom-problem-form") {
+          e.preventDefault();
+          const inp = $("#cn");
+          const name = inp.value.trim();
+          if (!name) return;
+          S.cu = S.cu || [];
+          S.cu.push(["c" + Date.now(), name, customDiff, ""]);
+          save();
+          renderAll(false);
+          showToast("Custom problem added");
+        } else if (e.target.id === "gate-form") {
+          e.preventDefault();
+          const raw = $("#gate-input").value;
+          const clean = sanitizeProfile(raw);
+          if (!clean) {
+            $("#gate-error").textContent = "Please enter at least one letter or number.";
+            return;
+          }
+          profileCode = clean;
+          localStorage.setItem("dsa_profile", profileCode);
+          closeGate();
+          loadProfileData();
+        }
+      });
+
+      $("#profile-btn").addEventListener("click", () => openGate(true));
+      $("#gate-cancel").addEventListener("click", closeGate);
+      $("#push-btn").addEventListener("click", enablePush);
+      $("#export-btn").addEventListener("click", exportJSON);
+
+      function updateSymbolTransforms() {
+        for (const item of symItems) {
+          item.el.style.transform = `translate3d(${item.px.toFixed(1)}px, ${(item.py + item.sy).toFixed(1)}px, 0)`;
+        }
+      }
+
+      function initMotion() {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reveals = document.querySelectorAll(".reveal");
+
+        if (reduced || !("IntersectionObserver" in window)) {
+          reveals.forEach((el) => el.classList.add("in"));
+          statsRevealed = true;
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                if (entry.target.id === "stats-sec" && !statsRevealed) {
+                  statsRevealed = true;
+                  renderStats(true);
+                }
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08 },
+        );
+        reveals.forEach((el) => io.observe(el));
+
+        let mouseTick = false;
+        window.addEventListener(
+          "mousemove",
+          (e) => {
+            $("#g").style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+            if (mouseTick) return;
+            mouseTick = true;
+            requestAnimationFrame(() => {
+              const mx = e.clientX;
+              const my = e.clientY;
+              const radius = 190;
+              for (const item of symItems) {
+                const rect = item.el.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2 - item.px;
+                const cy = rect.top + rect.height / 2 - item.py;
+                const dx = cx - mx;
+                const dy = cy - my;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 0 && dist < radius) {
+                  const force = ((radius - dist) / radius) * 46;
+                  item.px = (dx / dist) * force;
+                  item.py = (dy / dist) * force;
+                  item.el.classList.add("near");
+                } else {
+                  item.px = 0;
+                  item.py = 0;
+                  item.el.classList.remove("near");
+                }
+              }
+              updateSymbolTransforms();
+              mouseTick = false;
+            });
+          },
+          { passive: true },
+        );
+
+        let scrollTick = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (scrollTick) return;
+            scrollTick = true;
+            requestAnimationFrame(() => {
+              const y = window.scrollY;
+              const hero = $("#hero-parallax");
+              if (hero && y < window.innerHeight * 1.1) {
+                hero.style.transform = `translateY(${(y * 0.16).toFixed(1)}px)`;
+                hero.style.opacity = String(Math.max(0.15, 1 - y / (window.innerHeight * 0.85)));
+              }
+              for (const item of symItems) {
+                item.sy = -y * 0.03 * item.depth;
+              }
+              updateSymbolTransforms();
+              scrollTick = false;
+            });
+          },
+          { passive: true },
+        );
+      }
+
+      applyTheme(localStorage.getItem("th") || "dark");
+      initBackground();
+      renderHero();
+      initMotion();
+
+      if (sanitizeProfile(profileCode)) {
+        profileCode = sanitizeProfile(profileCode);
+        loadProfileData();
+      } else {
+        renderAll(false);
+        openGate(false);
+      }
+    </script>
+  </body>
+</html>
+```
+```
