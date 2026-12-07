@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>1000+ DSA Problem Solver</title>
+    <title>1000 DSA Problem</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -527,6 +527,10 @@
         align-items: center;
         gap: clamp(3px, 0.35vw, 6px);
         flex-wrap: nowrap;
+      }
+
+      .btn.theme-menu-toggle {
+        display: none;
       }
 
       .theme-pill {
@@ -2305,6 +2309,71 @@
           padding: 7px 9px;
         }
       }
+
+      @media (max-width: 760px) {
+        .header-inner {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        .brand {
+          width: 100%;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .brand-title {
+          text-align: center;
+        }
+
+        .header-controls {
+          width: 100%;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .btn.theme-menu-toggle {
+          display: inline-flex;
+          min-width: 40px;
+          min-height: 38px;
+          justify-content: center;
+          padding: 6px;
+          order: 0;
+        }
+
+        .theme-menu-toggle svg {
+          width: 22px;
+          height: 22px;
+        }
+
+        .theme-pills {
+          display: none;
+          order: 1;
+          flex: 1 0 100%;
+          width: min(100%, 420px);
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          background: var(--c2);
+        }
+
+        .theme-pills.is-open {
+          display: flex;
+        }
+
+        #sync-status,
+        #profile-btn,
+        #push-btn,
+        #export-btn {
+          order: 2;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2329,6 +2398,18 @@
         </a>
 
         <div class="header-controls">
+          <button
+            type="button"
+            class="btn btn-sm theme-menu-toggle"
+            id="theme-menu-toggle"
+            aria-label="Choose a theme"
+            aria-controls="theme-swatches"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
           <div class="theme-pills" role="group" aria-label="Theme picker" id="theme-swatches"></div>
           <span id="sync-status" class="sync-pill">Local</span>
           <button type="button" class="btn btn-sm" id="profile-btn" title="Switch student profile">
@@ -2343,7 +2424,7 @@
     <main id="app">
       <section id="hero" class="hero">
         <div class="hero-inner" id="hero-parallax">
-          <h1 class="hero-goal">Solve 1000+ DSA Problems</h1>
+          <h1 class="hero-goal">Solve 1000 DSA Problems</h1>
           <div class="hero-eyebrow" id="hero-eyebrow">Quote of the Day</div>
           <blockquote class="hero-quote" id="hero-quote"></blockquote>
           <p class="hero-author" id="hero-author"></p>
@@ -2496,16 +2577,23 @@
         S: "CSES",
       };
 
-      const lk = (p) =>
-        p[4] == "L"
-          ? `https://leetcode.com/problemset/?search=${p[0]}`
-          : p[4] == "C"
-            ? `https://codeforces.com/problemset/problem/${p[5].replace(/(\d+)(.+)/, "$1/$2")}`
-            : `https://www.google.com/search?q=${encodeURIComponent(p[1] + " " + DM[p[4]])}`;
+      const SEARCH_LABELS = {
+        L: "leetcode",
+        G: "geeksforgeeks",
+        C: "codeforces",
+        S: "cses",
+      };
+
+      const lk = (p) => {
+        const platform = SEARCH_LABELS[p[4]] || DM[p[4]];
+        const number = p[4] === "C" ? p[5] : /^\d+$/.test(String(p[0])) ? p[0] : "";
+        const query = [platform, number, p[1]].filter(Boolean).join(" ");
+        return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      };
 
       const lg = (p) => {
         if (!p[4]) return "";
-        const tip = p[4] === "L" ? "Open problem" : `Open on ${PLAT_LABELS[p[4]] || DM[p[4]]}`;
+        const tip = `Search ${SEARCH_LABELS[p[4]] || PLAT_LABELS[p[4]] || DM[p[4]]} problem`;
         return `<a class="plat-link" href="${lk(p)}" target="_blank" rel="noopener noreferrer" title="${tip}" aria-label="${tip}"><img src="https://www.google.com/s2/favicons?domain=${DM[p[4]]}&sz=32" width="18" height="18" alt=""></a>`;
       };
 
@@ -2926,6 +3014,11 @@
           (t) =>
             `<button type="button" class="theme-pill ${t.id === cur ? "active" : ""}" data-theme-id="${t.id}" aria-pressed="${t.id === cur}" style="background:${t.pillBg};color:${t.pillText};border-color:${t.pillBorder};">${t.label}</button>`,
         ).join("");
+      }
+
+      function setThemeMenuOpen(open) {
+        $("#theme-menu-toggle").setAttribute("aria-expanded", String(open));
+        $("#theme-swatches").classList.toggle("is-open", open);
       }
 
       function renderHero() {
@@ -3840,11 +3933,20 @@
       }
 
       document.addEventListener("click", (e) => {
+        const themeMenuToggle = e.target.closest("#theme-menu-toggle");
+        if (themeMenuToggle) {
+          setThemeMenuOpen(themeMenuToggle.getAttribute("aria-expanded") !== "true");
+          return;
+        }
+
         const swatch = e.target.closest("[data-theme-id]");
         if (swatch) {
           applyTheme(swatch.dataset.themeId);
+          setThemeMenuOpen(false);
           return;
         }
+
+        if (!e.target.closest("#theme-swatches")) setThemeMenuOpen(false);
 
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
