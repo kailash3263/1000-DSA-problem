@@ -2649,7 +2649,7 @@
         ["Ten focused minutes beat an hour of distracted scrolling.", ""],
         ["Growth begins the moment you stop avoiding the topic that intimidates you.", ""],
         ["Test your assumptions ruthlessly before trusting your first intuition.", ""],
-        ["Build the habit first; the speed and rating will follow naturally.", ""],
+        ["Build the habit first; confidence will follow naturally.", ""],
         ["Never underestimate the cumulative power of solving just one more.", ""],
         ["You don't need endless hours—you need uninterrupted focus.", ""],
         ["Mistakes made in practice are victories saved for later.", ""],
@@ -2718,21 +2718,8 @@
         { id: "mono", label: "Mono", pillBg: "#18181b", pillText: "#fafafa", pillBorder: "#a1a1aa" },
       ];
 
-      const RANKS = [
-        { min: 0, name: "Beginner" },
-        { min: 25, name: "Novice" },
-        { min: 75, name: "Apprentice" },
-        { min: 150, name: "Specialist" },
-        { min: 300, name: "Expert" },
-        { min: 500, name: "Candidate Master" },
-        { min: 800, name: "Master" },
-        { min: 1200, name: "International Master" },
-        { min: 1700, name: "Grandmaster" },
-      ];
-
       const MILESTONES = [50, 100, 250, 500, 750, 1000];
       const DIFF_NAMES = { E: "Easy", M: "Medium", H: "Hard" };
-      const PTS = { E: 1, M: 2, H: 3 };
 
       function topicIcon(name) {
         const s = (paths) =>
@@ -2800,7 +2787,7 @@
       let stuckInputId = null;
       let customDiff = "M";
       let filters = { status: "all", diff: "all", plat: "all", q: "", hideDone: false };
-      let prevStatNums = { done: 0, streak: 0, today: 0, rating: 0 };
+      let prevStatNums = { done: 0, streak: 0, today: 0, patterns: 0 };
       let statsRevealed = false;
       let saveTimer = null;
       let toastTimer = null;
@@ -3131,7 +3118,6 @@
         const all = allProblems();
         const total = all.length;
         let done = 0;
-        let rating = 0;
         let stuckCount = 0;
         let laterCount = 0;
         const diffTotals = { E: 0, M: 0, H: 0 };
@@ -3147,7 +3133,6 @@
             else if (st.s === "later") laterCount++;
             if (st.s === "done") {
               done++;
-              rating += PTS[d] || 1;
               if (diffDone[d] !== undefined) diffDone[d]++;
               if (st.d) {
                 const dk = dayKey(st.d);
@@ -3190,24 +3175,21 @@
         }
         bestStreak = Math.max(bestStreak, currentStreak);
 
-        let rankIdx = 0;
-        for (let i = 0; i < RANKS.length; i++) {
-          if (rating >= RANKS[i].min) rankIdx = i;
-        }
-        const rank = RANKS[rankIdx];
-        const nextRank = RANKS[rankIdx + 1] || null;
+        const patternsTotal = DATA.length;
+        const patternsDone = DATA.filter(
+          (group) => group[2].length > 0 && group[2].every((problem) => isDone(problem[0])),
+        ).length;
 
         return {
           total,
           done,
+          patternsTotal,
+          patternsDone,
           today,
           stuckCount,
           laterCount,
           currentStreak,
           bestStreak,
-          rating,
-          rank,
-          nextRank,
           diffTotals,
           diffDone,
           dayCounts,
@@ -3236,9 +3218,9 @@
       function renderStats(animate = false) {
         const m = computeMetrics();
         const pct = m.total ? Math.round((m.done * 100) / m.total) : 0;
-        const nextRankHint = m.nextRank
-          ? `${m.nextRank.min - m.rating} pts to ${m.nextRank.name}`
-          : "Top rank reached";
+        const patternsPct = m.patternsTotal
+          ? Math.round((m.patternsDone * 100) / m.patternsTotal)
+          : 0;
 
         const revTotal = m.stuckCount + m.laterCount;
         const jumpLbl = revTotal
@@ -3267,12 +3249,10 @@
             <div class="stat-meta"><span>${m.today > 0 ? "Momentum active today" : "Solve 1 to keep rolling"}</span></div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Solver Rating</div>
-            <div class="stat-val"><span class="accent" id="cnt-rating">${animate ? prevStatNums.rating : m.rating}</span> pts</div>
-            <div class="stat-meta">
-              <span class="rank-pill">${esc(m.rank.name)}</span>
-              <span>${esc(nextRankHint)}</span>
-            </div>
+            <div class="stat-label">Patterns Completed</div>
+            <div class="stat-val"><span class="accent" id="cnt-patterns">${animate ? prevStatNums.patterns : m.patternsDone}</span> / ${m.patternsTotal}</div>
+            <div class="stat-meta"><span>${patternsPct}% complete</span><span>All questions in pattern</span></div>
+            <div class="bar"><i style="width:${patternsPct}%"></i></div>
           </div>
         `;
 
@@ -3280,10 +3260,10 @@
           animateCounter($("#cnt-done"), prevStatNums.done, m.done);
           animateCounter($("#cnt-streak"), prevStatNums.streak, m.currentStreak);
           animateCounter($("#cnt-today"), prevStatNums.today, m.today);
-          animateCounter($("#cnt-rating"), prevStatNums.rating, m.rating);
-          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, rating: m.rating };
+          animateCounter($("#cnt-patterns"), prevStatNums.patterns, m.patternsDone);
+          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, patterns: m.patternsDone };
         } else if (!animate) {
-          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, rating: m.rating };
+          prevStatNums = { done: m.done, streak: m.currentStreak, today: m.today, patterns: m.patternsDone };
         }
       }
 
@@ -4237,5 +4217,3 @@
     </script>
   </body>
 </html>
-```
-```
